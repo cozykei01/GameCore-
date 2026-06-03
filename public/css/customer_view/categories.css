@@ -1,0 +1,253 @@
+/*
+ * GAMECORE HUD Storefront Stylesheet
+ * Separated Component: Customer View Categories Page Catalog Styling
+ */
+
+/* ==========================================================================
+   CATEGORIES SPLIT CONTENT SIDEBAR LAYOUT
+   ========================================================================== */
+.categories-layout {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.categories-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 20px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+}
+
+.categories-sidebar .column-subtitle {
+    margin-bottom: 22px;
+}
+
+.sidebar-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.filter-tab.vertical {
+    width: 100%;
+    justify-content: flex-start;
+    border: 1px solid transparent;
+    padding: 12px 18px;
+    text-align: left;
+    background-color: rgba(0, 128, 106, 0.02);
+}
+
+.filter-tab.vertical:hover {
+    color: var(--text-color);
+    border-color: var(--border-color);
+    background-color: rgba(0, 255, 213, 0.02);
+}
+
+.filter-tab.vertical.active {
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan-dim);
+    background-color: rgba(0, 255, 213, 0.05);
+    text-shadow: 0 0 5px rgba(0, 255, 213, 0.4);
+}
+
+.categories-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   CATEGORIES SEARCHBAR AND DROPDOWN FILTERS
+   ========================================================================== */
+.searchbar-container {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 95, 102, 0.02);
+    border: 1px solid var(--border-color);
+    padding: 2px 20px;
+    height: 48px;
+    margin-bottom: 25px;
+}
+
+.searchbar-container input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--neon-cyan);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+.searchbar-container input::placeholder {
+    color: rgba(0, 255, 213, 0.3);
+}
+
+/* Compact searchbar override inside sidebar */
+.categories-sidebar .searchbar-container {
+    margin-bottom: 0;
+    height: 40px;
+    padding: 2px 15px;
+}
+
+.categories-sidebar .searchbar-container input {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.search-icon-svg {
+    color: var(--neon-cyan);
+    opacity: 0.6;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.searchbar-container:hover .search-icon-svg,
+.searchbar-container input:focus ~ .search-icon-svg {
+    opacity: 0.95;
+    filter: drop-shadow(0 0 5px var(--neon-cyan));
+}
+
+/* Sidebar filter dropdown groups */
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.filter-label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper select {
+    width: 100%;
+    background-color: rgba(0, 15, 15, 0.9);
+    border: 1px solid var(--border-color);
+    color: var(--neon-cyan);
+    padding: 10px 15px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition: all 0.2s ease;
+}
+
+.select-wrapper select:hover,
+.select-wrapper select:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 255, 213, 0.2);
+}
+
+.select-wrapper select option {
+    background-color: var(--bg-dark);
+    color: var(--neon-cyan);
+}
+
+.select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--neon-cyan-dim);
+    pointer-events: none;
+    transition: border-color 0.2s ease;
+}
+
+.select-wrapper select:hover ~ .select-arrow,
+.select-wrapper select:focus ~ .select-arrow {
+    border-top-color: var(--neon-cyan);
+}
+
+/* Sidebar action buttons */
+.filter-actions-row {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.action-btn-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.action-btn-label {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+.sidebar-action-btn {
+    width: 100%;
+    height: 40px;
+    background-color: rgba(0, 255, 213, 0.02);
+    border: 1px solid var(--border-color);
+    color: var(--neon-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+    outline: none;
+}
+
+.sidebar-action-btn:hover {
+    background-color: var(--neon-cyan);
+    color: var(--bg-dark);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 255, 213, 0.4);
+}
+
+.sidebar-action-btn:active {
+    transform: scale(0.95);
+}
+
+.font-glow {
+    text-shadow: 0 0 8px var(--neon-cyan-dim);
+}
+
+/* Responsive Scaling Overrides */
+@media (max-width: 768px) {
+    /* Stacking for Categories layout */
+    .categories-layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .categories-sidebar {
+        width: 100% !important;
+    }
+}

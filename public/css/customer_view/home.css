@@ -488,42 +488,54 @@
     letter-spacing: 0.5px;
 }
 
-/* Full Width Purchase Button in Card Footer */
-.card-footer-full {
+/* Flex Card Footer Row */
+.card-footer-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: 0 20px 20px 20px;
     margin-top: auto;
 }
 
-.buy-btn-full {
-    width: 100%;
-    background-color: rgba(0, 255, 213, 0.08);
+.card-actions-row {
+    display: flex;
+    gap: 8px;
+}
+
+/* Action Buttons (Square Outline Buttons) */
+.action-btn {
+    width: 38px;
+    height: 38px;
+    background-color: rgba(0, 255, 213, 0.03);
     color: var(--neon-cyan);
     border: 1px solid var(--border-color);
-    padding: 12px 20px;
-    font-size: 0.85rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-    cursor: pointer;
-    border-radius: 8px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    cursor: pointer;
     transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+    padding: 0;
+    outline: none;
 }
 
-.buy-btn-full:hover {
+.action-btn:hover {
     background-color: var(--neon-cyan);
     color: var(--bg-dark);
     border-color: var(--neon-cyan);
     box-shadow: 0 0 15px rgba(0, 255, 213, 0.4);
 }
 
-.buy-btn-full .cart-icon {
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn svg {
+    display: block;
     transition: transform 0.2s ease;
 }
 
-.buy-btn-full:hover .cart-icon {
+.action-btn:hover svg {
     transform: scale(1.1);
 }
 
@@ -537,32 +549,6 @@
     width: 100%;
 }
 
-.card-footer {
-    border-top: 1px solid var(--border-color);
-    padding: 15px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: rgba(0, 128, 106, 0.02);
-}
-
-.buy-btn {
-    background-color: transparent;
-    color: var(--neon-cyan);
-    border: 1px solid var(--border-color);
-    padding: 6px 16px;
-    font-size: 0.82rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.buy-btn:hover {
-    background-color: var(--neon-cyan-dim);
-    border-color: var(--neon-cyan);
-    box-shadow: 0 0 8px rgba(0, 255, 213, 0.3);
-}
 
 /* Responsive Scaling */
 @media (max-width: 768px) {
@@ -592,69 +578,4 @@
         width: 100%;
         text-align: center;
     }
-
-    /* Stacking for Categories layout */
-    .categories-layout {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .categories-sidebar {
-        width: 100% !important;
-    }
-}
-
-/* ==========================================================================
-   CATEGORIES SPLIT CONTENT SIDEBAR LAYOUT
-   ========================================================================== */
-.categories-layout {
-    display: flex;
-    gap: 30px;
-    width: 100%;
-    align-items: flex-start;
-}
-
-.categories-sidebar {
-    width: 260px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 25px 20px;
-    background-color: var(--bg-panel);
-    border: 1px solid var(--border-color);
-}
-
-.sidebar-filters {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-}
-
-.filter-tab.vertical {
-    width: 100%;
-    justify-content: flex-start;
-    border: 1px solid transparent;
-    padding: 12px 18px;
-    text-align: left;
-    background-color: rgba(0, 128, 106, 0.02);
-}
-
-.filter-tab.vertical:hover {
-    color: var(--text-color);
-    border-color: var(--border-color);
-    background-color: rgba(0, 255, 213, 0.02);
-}
-
-.filter-tab.vertical.active {
-    color: var(--neon-cyan);
-    border-color: var(--neon-cyan-dim);
-    background-color: rgba(0, 255, 213, 0.05);
-    text-shadow: 0 0 5px rgba(0, 255, 213, 0.4);
-}
-
-.categories-main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
 }

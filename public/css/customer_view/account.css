@@ -1,0 +1,200 @@
+/*
+ * GAMECORE HUD Account Details Stylesheet
+ * Page-Specific Component Styles
+ */
+
+/* ==========================================================================
+   BIOMETRIC SCANNER ACCENTS (ACCOUNT PAGE)
+   ========================================================================== */
+.profile-image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.scanner-line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    box-shadow: 0 0 8px var(--neon-cyan);
+    top: 0;
+    left: 0;
+    z-index: 5;
+    animation: scanner-move 4s infinite linear;
+}
+
+.radar-sweep {
+    transform-origin: 50px 50px;
+    animation: radar-rotate 8s infinite linear;
+}
+
+.blinking-dot {
+    animation: blink-fast 1s infinite alternate;
+}
+
+.tracking-dot {
+    animation: blink-fast 0.6s infinite alternate;
+}
+
+.tracking-dot-slow {
+    animation: blink-fast 1.4s infinite alternate;
+}
+
+@keyframes scanner-move {
+    0% { top: 0%; }
+    50% { top: 100%; }
+    100% { top: 0%; }
+}
+
+@keyframes radar-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes blink-fast {
+    from { opacity: 0.1; }
+    to { opacity: 1; }
+}
+
+/* Account Page Columns Layout Overrides (20% Profile Image, 80% Identification) */
+.account-grid {
+    grid-template-columns: 2fr 8fr !important;
+}
+
+@media (max-width: 1024px) {
+    .account-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Secure Identification Sub-Grid & Global HUD Inputs */
+.secure-identification-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-label {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hud-input {
+    width: 100%;
+    height: 42px;
+    background-color: rgba(0, 15, 15, 0.85);
+    border: 1px solid var(--border-color);
+    color: var(--neon-cyan);
+    padding: 10px 15px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    outline: none;
+    transition: all 0.2s ease;
+    border-radius: 0;
+    box-sizing: border-box;
+}
+
+.hud-input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 255, 213, 0.2);
+}
+
+.hud-input[readonly] {
+    cursor: default;
+    border-color: rgba(0, 128, 106, 0.4);
+    color: rgba(0, 255, 213, 0.7);
+}
+
+@media (max-width: 768px) {
+    .secure-identification-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* Password Toggle Visibility Styles */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .hud-input {
+    padding-right: 45px;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--neon-cyan-dim);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    transition: all 0.2s ease;
+    z-index: 5;
+    outline: none;
+}
+
+.password-toggle-btn:hover {
+    color: var(--neon-cyan);
+    filter: drop-shadow(0 0 4px var(--neon-cyan));
+}
+
+.password-toggle-btn svg {
+    display: block;
+}
+
+/* Edit Profile Button on Account Page */
+#acc-edit-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--neon-cyan);
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    transition: all 0.2s ease;
+    outline: none;
+    box-shadow: inset 0 0 8px rgba(0, 255, 213, 0.1);
+    cursor: pointer;
+}
+
+#acc-edit-btn:hover {
+    border-color: var(--neon-cyan);
+    color: var(--bg-dark);
+    background-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 255, 213, 0.5);
+}
+
+/* Profile Picture Edit Mode Styling */
+.profile-circle-frame {
+    transition: all 0.3s ease !important;
+}
+
+.profile-circle-frame.editing-mode {
+    border-color: var(--neon-green) !important;
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.4), inset 0 0 15px rgba(57, 255, 20, 0.2) !important;
+    cursor: pointer;
+}
+
+.profile-circle-frame.editing-mode:hover {
+    box-shadow: 0 0 35px rgba(57, 255, 20, 0.7), inset 0 0 20px rgba(57, 255, 20, 0.3) !important;
+    transform: scale(1.02);
+}

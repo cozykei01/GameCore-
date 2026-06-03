@@ -123,27 +123,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=400&auto=format&fit=crop" alt="VOID RUNNER">
                     <div class="media-deco"></div>
-                    <span class="media-logo">VOID_RUNNER</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">VOID RUNNER</h4>
                         <span class="card-genre">SCI-FI</span>
                     </div>
                     <p class="card-desc">Pilot a custom interstellar fighter through unstable quantum anomaly fields.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$29.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$29.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -154,27 +159,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400&auto=format&fit=crop" alt="NEON HEIST">
                     <div class="media-deco"></div>
-                    <span class="media-logo">NEON_HEIST</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">NEON HEIST</h4>
                         <span class="card-genre">ACTION</span>
                     </div>
                     <p class="card-desc">Formulate tactical intrusion plans to infiltrate corporate secure servers.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$19.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$19.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -185,27 +195,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400&auto=format&fit=crop" alt="CHRONO TRIGGER II">
                     <div class="media-deco"></div>
-                    <span class="media-logo">CHRONO_II</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">CHRONO TRIGGER II</h4>
                         <span class="card-genre">RPG</span>
                     </div>
                     <p class="card-desc">Navigate timeline shifts to prevent global chronological collapses.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$39.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$39.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -216,27 +231,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=400&auto=format&fit=crop" alt="STAR CITADEL">
                     <div class="media-deco"></div>
-                    <span class="media-logo">STAR_CITADEL</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">STAR CITADEL</h4>
                         <span class="card-genre">SCI-FI</span>
                     </div>
                     <p class="card-desc">Build a orbital defense sector to protect planets from asteroid strikes.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$49.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$49.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -247,27 +267,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400&auto=format&fit=crop" alt="MECH DEFENSE">
                     <div class="media-deco"></div>
-                    <span class="media-logo">MECH_DEF</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">MECH DEFENSE</h4>
                         <span class="card-genre">ACTION</span>
                     </div>
                     <p class="card-desc">Execute heavy artillery defense protocols inside giant cybernetic iron suits.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$24.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$24.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -278,27 +303,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop" alt="FALLOUT METRO">
                     <div class="media-deco"></div>
-                    <span class="media-logo">FALLOUT_M</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">FALLOUT METRO</h4>
                         <span class="card-genre">RPG</span>
                     </div>
                     <p class="card-desc">Explore radioactive fallout metro lines and trade valuable fusion cells.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$34.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$34.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -330,27 +360,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400&auto=format&fit=crop" alt="NEON HEIST">
                     <div class="media-deco"></div>
-                    <span class="media-logo">NEON_HEIST</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">NEON HEIST</h4>
                         <span class="card-genre">ACTION</span>
                     </div>
                     <p class="card-desc">Formulate tactical intrusion plans to infiltrate corporate secure servers.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$19.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$19.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -361,27 +396,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=400&auto=format&fit=crop" alt="STAR CITADEL">
                     <div class="media-deco"></div>
-                    <span class="media-logo">STAR_CITADEL</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">STAR CITADEL</h4>
                         <span class="card-genre">SCI-FI</span>
                     </div>
                     <p class="card-desc">Build a orbital defense sector to protect planets from asteroid strikes.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$49.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$49.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -392,27 +432,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop" alt="FALLOUT METRO">
                     <div class="media-deco"></div>
-                    <span class="media-logo">FALLOUT_M</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">FALLOUT METRO</h4>
                         <span class="card-genre">RPG</span>
                     </div>
                     <p class="card-desc">Explore radioactive fallout metro lines and trade valuable fusion cells.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$34.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$34.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -444,27 +489,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=400&auto=format&fit=crop" alt="VOID RUNNER">
                     <div class="media-deco"></div>
-                    <span class="media-logo">VOID_RUNNER</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">VOID RUNNER</h4>
                         <span class="card-genre">SCI-FI</span>
                     </div>
                     <p class="card-desc">Pilot a custom interstellar fighter through unstable quantum anomaly fields.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$29.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$29.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -475,27 +525,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400&auto=format&fit=crop" alt="CHRONO TRIGGER II">
                     <div class="media-deco"></div>
-                    <span class="media-logo">CHRONO_II</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">CHRONO TRIGGER II</h4>
                         <span class="card-genre">RPG</span>
                     </div>
                     <p class="card-desc">Navigate timeline shifts to prevent global chronological collapses.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$39.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$39.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -506,27 +561,32 @@
                 <div class="card-media">
                     <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400&auto=format&fit=crop" alt="MECH DEFENSE">
                     <div class="media-deco"></div>
-                    <span class="media-logo">MECH_DEF</span>
-                </div>
+                    </div>
                 <div class="card-details">
                     <div class="card-header-row">
                         <h4 class="card-title">MECH DEFENSE</h4>
                         <span class="card-genre">ACTION</span>
                     </div>
                     <p class="card-desc">Execute heavy artillery defense protocols inside giant cybernetic iron suits.</p>
-                    <div class="card-price-row">
-                        <span class="card-price">$24.99</span>
                     </div>
-                </div>
-                <div class="card-footer-full">
-                    <button type="button" class="buy-btn-full buy-btn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        ADD TO CART
-                    </button>
+                                <div class="card-footer-flex">
+                    <span class="card-price">$24.99</span>
+                    <div class="card-actions-row">
+                        <button type="button" class="buy-btn action-btn" aria-label="Add to Cart">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="action-btn more-btn" aria-label="More Details">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="more-icon">
+                                <circle cx="5" cy="12" r="1"></circle>
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

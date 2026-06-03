@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Attach hover sfx listeners to dynamic elements
     const attachHoverSoundListeners = () => {
-        document.querySelectorAll('.filter-tab, .acquire-btn, .buy-btn, .nav-arrow-btn').forEach(el => {
+        document.querySelectorAll('.filter-tab, .acquire-btn, .buy-btn, .nav-arrow-btn, .more-btn').forEach(el => {
             el.removeEventListener('mouseenter', playHoverSfx); // prevent double listeners
             el.addEventListener('mouseenter', playHoverSfx);
         });
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // -------------------------------------------------------------
-    // Purchase Button Event Handlers
+    // Purchase & More Buttons Event Handlers
     // -------------------------------------------------------------
     const buyButtons = document.querySelectorAll('.buy-btn');
     buyButtons.forEach(btn => {
@@ -91,17 +91,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
             logToHud(`ACQUISITION INITIATED: [${title}] // VAL: [${price}] // GENERATING LICENSE KEY...`);
 
-            // Dynamic text flash on button
-            const originalText = btn.textContent;
-            btn.textContent = 'LICENSED';
-            btn.style.color = 'var(--neon-green)';
-            btn.style.borderColor = 'var(--neon-green)';
+            // Check if it's an icon-based button or text-based button
+            const hasIcon = btn.querySelector('svg');
+            if (hasIcon) {
+                const originalColor = btn.style.color;
+                const originalBorderColor = btn.style.borderColor;
+                const originalBg = btn.style.backgroundColor;
 
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.style.color = '';
-                btn.style.borderColor = '';
-            }, 2500);
+                btn.style.color = 'var(--neon-green)';
+                btn.style.borderColor = 'var(--neon-green)';
+                btn.style.backgroundColor = 'rgba(0, 255, 100, 0.1)';
+
+                setTimeout(() => {
+                    btn.style.color = originalColor;
+                    btn.style.borderColor = originalBorderColor;
+                    btn.style.backgroundColor = originalBg;
+                }, 2500);
+            } else {
+                const originalText = btn.textContent;
+                btn.textContent = 'LICENSED';
+                btn.style.color = 'var(--neon-green)';
+                btn.style.borderColor = 'var(--neon-green)';
+
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.color = '';
+                    btn.style.borderColor = '';
+                }, 2500);
+            }
+        });
+    });
+
+    const moreButtons = document.querySelectorAll('.more-btn');
+    moreButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevent card hover events from firing
+            playClickSfx();
+
+            const card = btn.closest('.game-card');
+            const title = card ? card.querySelector('.card-title').textContent : 'UNKNOWN MODULE';
+            logToHud(`RETRIEVING DATA PROFILE FOR MODULE: [${title.toUpperCase()}] // CONNECTING TO SERVER...`);
         });
     });
 

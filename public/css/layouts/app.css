@@ -12,6 +12,8 @@
     --neon-teal: #00ffcc;
     --neon-green: #39ff14;
     --neon-green-glow: rgba(57, 255, 20, 0.8);
+    --neon-red: #ff0055;
+    --neon-red-glow: rgba(255, 0, 85, 0.8);
     --text-color: #b3fff2;
     --text-dim: #00b395;
     --border-color: #00806a;
@@ -165,27 +167,13 @@ body.scanlines-disabled .crt-overlay {
     overflow-x: hidden; /* Prevent horizontal viewport scrolling */
     min-height: 0; /* Prevent flex container from stretching and disabling scroll */
     scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
 }
 
-/* Custom Neon Scrollbar for Sci-Fi HUD HUD Content */
+/* Hide Scrollbar for Sci-Fi HUD Content */
 .hud-main-content::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-
-.hud-main-content::-webkit-scrollbar-track {
-    background: rgba(0, 128, 106, 0.05);
-    border-left: 1px dashed rgba(0, 255, 213, 0.15);
-}
-
-.hud-main-content::-webkit-scrollbar-thumb {
-    background: var(--border-color);
-    border: 1px solid rgba(0, 255, 213, 0.3);
-}
-
-.hud-main-content::-webkit-scrollbar-thumb:hover {
-    background: var(--neon-cyan);
-    box-shadow: 0 0 8px var(--neon-cyan);
+    display: none; /* Safari and Chrome */
 }
 
 .system-config-container {
@@ -272,64 +260,6 @@ body.scanlines-disabled .crt-overlay {
     transition: color 0.2s ease;
 }
 
-/* Toggle Cell Box Styles */
-.toggle-indicator-box {
-    display: flex;
-    gap: 4px;
-    border: 1px solid var(--border-color);
-    padding: 4px;
-    background-color: rgba(0, 0, 0, 0.4);
-    height: 32px;
-}
-
-.toggle-cell {
-    width: 14px;
-    height: 100%;
-    border: 1px solid rgba(0, 128, 106, 0.4);
-    background-color: transparent;
-    transition: all 0.1s ease;
-}
-
-.toggle-cell.filled.active {
-    background-color: var(--neon-cyan);
-    border-color: var(--neon-cyan);
-    box-shadow: 0 0 8px var(--neon-cyan);
-}
-
-/* Volume Value Display */
-.volume-value {
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: var(--neon-cyan);
-    letter-spacing: 1px;
-}
-
-/* Bar segment glows (Intensity Meter) */
-.bar-indicator-box {
-    display: flex;
-    align-items: flex-end;
-    gap: 5px;
-    height: 32px;
-}
-
-.bar-segment {
-    width: 10px;
-    border: 1px solid rgba(0, 128, 106, 0.4);
-    background-color: transparent;
-    transition: all 0.15s ease;
-}
-
-/* Auto height increments for segments */
-.bar-segment[data-val="1"] { height: 35%; }
-.bar-segment[data-val="2"] { height: 55%; }
-.bar-segment[data-val="3"] { height: 75%; }
-.bar-segment[data-val="4"] { height: 95%; }
-
-.bar-segment.filled {
-    background-color: var(--neon-cyan);
-    border-color: var(--neon-cyan);
-    box-shadow: 0 0 6px var(--neon-cyan);
-}
 
 /* Action button area */
 .config-actions {
@@ -409,3 +339,146 @@ body.scanlines-disabled .crt-overlay {
         gap: 20px;
     }
 }
+
+/* ==========================================================================
+   UNAUTHORIZED WARNING MODAL DIALOG
+   ========================================================================== */
+.warning-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(2, 11, 10, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 20000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.warning-modal-box {
+    width: 90%;
+    max-width: 440px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--neon-red) !important;
+    box-shadow: 0 0 25px rgba(255, 0, 85, 0.25), inset 0 0 15px rgba(255, 0, 85, 0.15) !important;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    text-align: center;
+    position: relative;
+    animation: modal-slide-in 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+.warning-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.warning-alert-icon {
+    filter: drop-shadow(0 0 4px var(--neon-red));
+    animation: pulse-red 1.5s infinite alternate;
+}
+
+.warning-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--neon-red);
+    letter-spacing: 3px;
+}
+
+.warning-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.warning-desc {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.warning-subtext {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+}
+
+.warning-footer {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.warning-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 12px 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    border-radius: 0;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.warning-btn.primary-btn {
+    background-color: var(--neon-red);
+    color: #ffffff;
+    border: 1px solid var(--neon-red);
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+}
+
+.warning-btn.primary-btn:hover {
+    background-color: transparent;
+    color: var(--neon-red);
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.6), inset 0 0 8px rgba(255, 0, 85, 0.2);
+    text-shadow: 0 0 5px rgba(255, 0, 85, 0.5);
+}
+
+.warning-btn.secondary-btn {
+    background-color: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border-color);
+}
+
+.warning-btn.secondary-btn:hover {
+    border-color: var(--neon-red);
+    color: var(--neon-red);
+    box-shadow: 0 0 12px rgba(255, 0, 85, 0.3);
+    text-shadow: 0 0 5px rgba(255, 0, 85, 0.2);
+}
+
+@keyframes modal-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulse-red {
+    from { opacity: 0.7; filter: drop-shadow(0 0 2px var(--neon-red)); }
+    to { opacity: 1; filter: drop-shadow(0 0 8px var(--neon-red)); }
+}
+
+
+
+
+

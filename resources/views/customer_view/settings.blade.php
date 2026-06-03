@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/customer_view/settings.css') }}">
+@endpush
+
 @section('content')
 <div class="system-config-container hud-panel">
     <!-- Corner Tech Deco -->
@@ -76,3 +80,7 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script src="{{ asset('js/customer_view/settings.js') }}" defer></script>
+@endpush

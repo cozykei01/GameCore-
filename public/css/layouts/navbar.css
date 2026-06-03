@@ -149,24 +149,28 @@
     background-color: rgba(0, 128, 106, 0.04);
 }
 
-/* Search Block HUD Button */
-.search-block {
+/* Search & Cart Block HUD Buttons */
+.search-block,
+.cart-block {
     width: 42px;
     justify-content: center;
     padding: 0 !important;
     transition: all 0.2s ease;
 }
 
-.search-block:hover {
+.search-block:hover,
+.cart-block:hover {
     border-color: var(--neon-cyan-dim);
     box-shadow: var(--border-glow), inset 0 0 10px rgba(0, 255, 213, 0.08);
 }
 
-.search-icon {
+.search-icon,
+.cart-icon-nav {
     transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.search-block:hover .search-icon {
+.search-block:hover .search-icon,
+.cart-block:hover .cart-icon-nav {
     transform: scale(1.1);
     filter: drop-shadow(0 0 4px var(--neon-cyan));
 }
@@ -328,4 +332,27 @@
         width: 100%;
         justify-content: center;
     }
+}
+
+/* Red Warning State for Unauthorized Profile */
+.operative-block.unauthorized-warning {
+    border-color: var(--neon-red) !important;
+    background-color: rgba(255, 0, 85, 0.04) !important;
+    box-shadow: inset 0 0 10px rgba(255, 0, 85, 0.15) !important;
+}
+
+.operative-block.unauthorized-warning:hover {
+    border-color: var(--neon-red) !important;
+    box-shadow: 0 0 12px rgba(255, 0, 85, 0.4), inset 0 0 10px rgba(255, 0, 85, 0.15) !important;
+}
+
+.operative-block.unauthorized-warning .avatar-box {
+    border-color: var(--neon-red) !important;
+    background-color: rgba(255, 0, 85, 0.08) !important;
+}
+
+/* Glowing red text utility */
+.text-glow-red {
+    color: var(--neon-red) !important;
+    text-shadow: 0 0 8px var(--neon-red-glow), 0 0 15px rgba(255, 0, 85, 0.3) !important;
 }

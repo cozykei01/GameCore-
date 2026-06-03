@@ -13,3 +13,11 @@ Route::get('/settings', function () {
 Route::get('/categories', function () {
     return view('customer_view.categories');
 });
+
+Route::get('/auth', function () {
+    return view('customer_view.auth');
+});
+
+Route::get('/account', function () {
+    return view('customer_view.account');
+});

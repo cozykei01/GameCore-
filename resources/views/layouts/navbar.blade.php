@@ -35,6 +35,17 @@
 
     <!-- Right Section: User & Realtime Clock -->
     <div class="navbar-right">
+        <!-- Cart Block -->
+        <div class="cart-block hud-panel clickable" id="cart-trigger" data-sound="click">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner bottom-right"></div>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--neon-cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="cart-icon-nav">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        </div>
+
         <!-- Search Block -->
         <div class="search-block hud-panel clickable" id="search-trigger" data-sound="click">
             <div class="tech-corner top-left"></div>
@@ -76,6 +87,12 @@
                 <div class="tech-corner bottom-right"></div>
                 
                 <ul class="dropdown-list">
+                    <li class="dropdown-item {{ Request::is('account') ? 'active' : '' }}">
+                        <a href="{{ url('/account') }}" class="dropdown-link" data-sound="hover">
+                            <span class="tab-bullet {{ Request::is('account') ? 'filled' : '' }}"></span>
+                            ACCOUNT
+                        </a>
+                    </li>
                     <li class="dropdown-item {{ Request::is('settings') ? 'active' : '' }}">
                         <a href="{{ url('/settings') }}" class="dropdown-link" data-sound="hover">
                             <span class="tab-bullet {{ Request::is('settings') ? 'filled' : '' }}"></span>
@@ -83,7 +100,7 @@
                         </a>
                     </li>
                     <li class="dropdown-item">
-                        <a href="#disconnect" class="dropdown-link" data-sound="hover">
+                        <a href="{{ url('/auth') }}" class="dropdown-link" data-sound="hover">
                             <span class="tab-bullet"></span>
                             DISCONNECT
                         </a>

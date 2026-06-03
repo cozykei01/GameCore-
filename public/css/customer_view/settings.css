@@ -1,0 +1,63 @@
+/*
+ * GAMECORE HUD Settings Configurations Stylesheet
+ * Page-Specific Component Styles
+ */
+
+/* Toggle Cell Box Styles */
+.toggle-indicator-box {
+    display: flex;
+    gap: 4px;
+    border: 1px solid var(--border-color);
+    padding: 4px;
+    background-color: rgba(0, 0, 0, 0.4);
+    height: 32px;
+}
+
+.toggle-cell {
+    width: 14px;
+    height: 100%;
+    border: 1px solid rgba(0, 128, 106, 0.4);
+    background-color: transparent;
+    transition: all 0.15s ease;
+}
+
+.toggle-cell.filled.active {
+    background-color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* Volume Value Display */
+.volume-value {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    letter-spacing: 1px;
+}
+
+/* Bar segment glows (Intensity Meter) */
+.bar-indicator-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 32px;
+}
+
+.bar-segment {
+    width: 10px;
+    border: 1px solid rgba(0, 128, 106, 0.4);
+    background-color: transparent;
+    transition: all 0.15s ease;
+}
+
+/* Auto height increments for segments */
+.bar-segment[data-val="1"] { height: 35%; }
+.bar-segment[data-val="2"] { height: 55%; }
+.bar-segment[data-val="3"] { height: 75%; }
+.bar-segment[data-val="4"] { height: 95%; }
+
+.bar-segment.filled {
+    background-color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 6px var(--neon-cyan);
+}

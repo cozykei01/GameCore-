@@ -1,0 +1,264 @@
+/*
+ * GAMECORE HUD Authentication Portal Stylesheet
+ * Custom Styling for Cyberpunk Login & Registration Forms
+ */
+
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 40px);
+    width: 100%;
+    padding: 10px 15px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 460px;
+    padding: 30px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+}
+
+/* Auth Header / Tabs Switcher */
+.auth-header {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.auth-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 12px 5px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    letter-spacing: 1px;
+    outline: none;
+}
+
+.auth-tab:hover {
+    color: var(--neon-cyan);
+    border-bottom-color: var(--neon-cyan-dim);
+}
+
+.auth-tab.active {
+    color: var(--neon-cyan);
+    border-bottom-color: var(--neon-cyan);
+    text-shadow: 0 0 6px rgba(0, 255, 213, 0.4);
+}
+
+.tab-num {
+    font-size: 0.72rem;
+    opacity: 0.7;
+    margin-right: 4px;
+}
+
+/* Authentication Forms Grid */
+.auth-form {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.auth-form.active {
+    display: flex;
+    opacity: 1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-label {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.form-input {
+    width: 100%;
+    height: 42px;
+    background-color: rgba(0, 15, 15, 0.85);
+    border: 1px solid var(--border-color);
+    color: var(--neon-cyan);
+    padding: 10px 15px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .form-input {
+    padding-right: 45px;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--neon-cyan-dim);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    transition: all 0.2s ease;
+    z-index: 5;
+    outline: none;
+}
+
+.password-toggle-btn:hover {
+    color: var(--neon-cyan);
+    filter: drop-shadow(0 0 4px var(--neon-cyan));
+}
+
+.form-input::placeholder {
+    color: rgba(0, 255, 213, 0.25);
+}
+
+.form-input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 255, 213, 0.2);
+}
+
+/* Custom remember me state checkbox */
+.form-options {
+    margin-bottom: 5px;
+    width: 100%;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--text-color);
+    letter-spacing: 1px;
+    padding-left: 28px;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkbox-checkmark {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 16px;
+    width: 16px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    transition: all 0.15s ease;
+}
+
+.checkbox-container:hover input ~ .checkbox-checkmark {
+    border-color: var(--neon-cyan-dim);
+}
+
+.checkbox-container input:checked ~ .checkbox-checkmark {
+    background-color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 255, 213, 0.5);
+}
+
+.checkbox-checkmark::after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkbox-checkmark::after {
+    display: block;
+}
+
+.checkbox-container .checkbox-checkmark::after {
+    left: 4px;
+    top: 1px;
+    width: 5px;
+    height: 8px;
+    border: solid var(--bg-dark);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Action button area */
+.form-action-row {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.auth-submit-btn {
+    width: 100%;
+    height: 48px;
+    background-color: var(--neon-cyan);
+    color: var(--bg-dark);
+    border: 1px solid var(--neon-cyan);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 15px rgba(0, 255, 213, 0.35);
+}
+
+.auth-submit-btn:hover {
+    background-color: transparent;
+    color: var(--neon-cyan);
+    box-shadow: 0 0 25px rgba(0, 255, 213, 0.7), inset 0 0 10px rgba(0, 255, 213, 0.2);
+    text-shadow: 0 0 5px rgba(0, 255, 213, 0.5);
+}
+
+.auth-submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* Diagonal scanline backgrounds on Button */
+.btn-scanlines {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+    pointer-events: none;
+}
+
+
