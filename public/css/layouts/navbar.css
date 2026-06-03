@@ -1,0 +1,331 @@
+/*
+ * GAMECORE HUD Top Navbar Stylesheet
+ * Separated Component: Full-Width Horizontal Header HUD
+ */
+
+.navbar-hud {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-panel);
+    padding: 8px 30px;
+    box-shadow: inset 0 0 10px rgba(0, 255, 213, 0.15);
+    position: relative;
+}
+
+/* ==========================================================================
+   LEFT SECTION: BRANDING & LOGO
+   ========================================================================== */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reticle-icon {
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 5px var(--neon-cyan-dim));
+    transition: transform 0.5s ease;
+}
+
+.navbar-left:hover .reticle-icon {
+    transform: rotate(90deg);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+/* ==========================================================================
+   CENTER SECTION: HORIZONTAL NAVIGATION LINKS
+   ========================================================================== */
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-tabs {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    height: 100%;
+    align-items: center;
+}
+
+.tab-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    position: relative;
+    background-color: rgba(0, 128, 106, 0.02);
+}
+
+.tab-bullet {
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--neon-cyan);
+    display: inline-block;
+    flex-shrink: 0;
+    background-color: transparent;
+    transition: all 0.15s ease;
+}
+
+.tab-bullet.filled {
+    background-color: var(--neon-cyan);
+    box-shadow: 0 0 5px var(--neon-cyan);
+}
+
+/* Tab Link Hover State */
+.tab-link:hover {
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan-dim);
+    background-color: rgba(0, 255, 213, 0.03);
+    box-shadow: inset 0 0 8px rgba(0, 255, 213, 0.1);
+}
+
+.tab-link:hover .tab-bullet {
+    background-color: var(--neon-cyan-dim);
+}
+
+/* Tab Link Active State */
+.tab-item.active .tab-link {
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    background: linear-gradient(180deg, rgba(0, 255, 213, 0.08), rgba(0, 255, 213, 0.02));
+    box-shadow: var(--border-glow), inset 0 0 10px rgba(0, 255, 213, 0.15);
+    text-shadow: 0 0 6px rgba(0, 255, 213, 0.8);
+}
+
+/* Scanning scanline overlay inside active tab item */
+.tab-item.active .tab-link::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 213, 0.08),
+        rgba(0, 255, 213, 0.08) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   RIGHT SECTION: PROFILE & CLOCK WIDGETS
+   ========================================================================== */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+}
+
+.navbar-right .hud-panel {
+    display: flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 15px;
+    background-color: rgba(0, 128, 106, 0.04);
+}
+
+/* Search Block HUD Button */
+.search-block {
+    width: 42px;
+    justify-content: center;
+    padding: 0 !important;
+    transition: all 0.2s ease;
+}
+
+.search-block:hover {
+    border-color: var(--neon-cyan-dim);
+    box-shadow: var(--border-glow), inset 0 0 10px rgba(0, 255, 213, 0.08);
+}
+
+.search-icon {
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.search-block:hover .search-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 4px var(--neon-cyan));
+}
+
+/* Ticking Clock Widget */
+.clock-block {
+    gap: 12px;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    min-width: 170px;
+    justify-content: space-between;
+}
+
+.label-dim {
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+}
+
+.value-bright {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    letter-spacing: 1px;
+}
+
+/* Operative profile widget */
+.operative-block {
+    gap: 10px;
+}
+
+.avatar-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    width: 24px;
+    height: 24px;
+    background-color: rgba(0, 255, 213, 0.05);
+}
+
+.operative-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+/* Profile Dropdown Container */
+.profile-dropdown-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.operative-block.clickable {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.operative-block.clickable:hover {
+    border-color: var(--neon-cyan-dim);
+    box-shadow: var(--border-glow), inset 0 0 10px rgba(0, 255, 213, 0.08);
+}
+
+.navbar-right .profile-dropdown {
+    position: absolute;
+    top: 54px;
+    right: 0;
+    min-width: 170px;
+    z-index: 1000;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    padding: 8px 0;
+    box-shadow: var(--border-glow), 0 5px 25px rgba(0, 0, 0, 0.8);
+    display: none;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Toggle Show class */
+.navbar-right .profile-dropdown.show {
+    display: flex;
+    animation: dropdown-fade-in 0.18s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes dropdown-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.dropdown-item {
+    width: 100%;
+}
+
+.dropdown-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+    border-left: 2px solid transparent;
+}
+
+.dropdown-link:hover {
+    background-color: rgba(0, 255, 213, 0.05);
+    color: var(--neon-cyan);
+    border-left-color: var(--neon-cyan);
+    text-shadow: 0 0 5px rgba(0, 255, 213, 0.4);
+}
+
+.dropdown-item.active .dropdown-link {
+    color: var(--neon-cyan);
+    border-left-color: var(--neon-cyan);
+    background-color: rgba(0, 255, 213, 0.03);
+    text-shadow: 0 0 5px rgba(0, 255, 213, 0.4);
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT MODIFIERS
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .navbar-hud {
+        height: auto;
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .navbar-nav {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-tabs {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .navbar-right {
+        width: 100%;
+        justify-content: center;
+    }
+}
