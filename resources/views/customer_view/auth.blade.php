@@ -1,12 +1,12 @@
-@extends('layouts.app')
+@extends('layouts.customer_view.app')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/customer_view/auth.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/layouts/loading.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/customer_view/loading.css') }}">
 @endpush
 
 @push('scripts')
-    <script src="{{ asset('js/layouts/loading.js') }}" defer></script>
+    <script src="{{ asset('js/layouts/customer_view/loading.js') }}" defer></script>
     <script src="{{ asset('js/messages/login/welcome.js') }}" defer></script>
     <script src="{{ asset('js/messages/register/welcome.js') }}" defer></script>
     <script src="{{ asset('js/customer_view/auth.js') }}" defer></script>
@@ -14,7 +14,7 @@
 
 @section('content')
 <div class="auth-wrapper">
-    @include('layouts.loading')
+    @include('layouts.customer_view.loading')
 
     <div class="auth-container hud-panel" id="auth-main-panel">
         <div class="tech-corner top-left"></div>

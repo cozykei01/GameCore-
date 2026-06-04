@@ -32,14 +32,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (savedPlayerName) {
         // Show auth content
         if (authContent) authContent.style.display = 'block';
-        
+
         // Populate fields
         const usernameEl = document.getElementById('acc-username-input');
         const emailEl = document.getElementById('acc-email-input');
         const pfpContainer = document.getElementById('pfp-svg-container');
-        
+
         if (usernameEl) usernameEl.value = savedPlayerName;
-        
+
         const savedPlayerEmail = localStorage.getItem('playerEmail') || `${savedPlayerName.toLowerCase()}@gamecore.net`;
         const savedPlayerPhone = localStorage.getItem('playerPhone') || 'UNSPECIFIED';
         const savedPlayerGender = localStorage.getItem('playerGender') || '';
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const savedPlayerAddress = localStorage.getItem('playerAddress') || 'UNSPECIFIED SECTOR';
 
         if (emailEl) emailEl.value = savedPlayerEmail;
-        
+
         const phoneEl = document.getElementById('acc-phone-input');
         const dobEl = document.getElementById('acc-dob-input');
         const genderEl = document.getElementById('acc-gender-select');
@@ -67,10 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const passwordInput = document.getElementById('acc-password-input');
         const passwordToggle = document.getElementById('acc-password-toggle');
         const mockPassword = `${savedPlayerName.toLowerCase()}_pass77`;
-        
+
         if (passwordInput && passwordToggle) {
             passwordInput.value = mockPassword;
-            
+
             passwordToggle.addEventListener('click', () => {
                 if (typeof window.playSfx === 'function') {
                     window.playSfx('click');
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
             editBtn.addEventListener('click', () => {
                 const usernameInput = document.getElementById('acc-username-input');
                 const emailInput = document.getElementById('acc-email-input');
-                
+
                 if (usernameInput && emailInput) {
                     if (usernameInput.hasAttribute('readonly')) {
                         // Switch to EDIT mode
@@ -129,12 +129,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                         usernameInput.removeAttribute('readonly');
                         emailInput.removeAttribute('readonly');
-                        
+
                         const phoneInput = document.getElementById('acc-phone-input');
                         const dobInput = document.getElementById('acc-dob-input');
                         const genderSelect = document.getElementById('acc-gender-select');
                         const addressInput = document.getElementById('acc-address-input');
-                        
+
                         if (phoneInput) phoneInput.removeAttribute('readonly');
                         if (dobInput) {
                             dobInput.removeAttribute('readonly');
@@ -145,9 +145,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             genderSelect.style.cursor = 'pointer';
                         }
                         if (addressInput) addressInput.removeAttribute('readonly');
-                        
+
                         usernameInput.focus();
-                        
+
                         // Toggle PFP edit state
                         if (pfpFrame) pfpFrame.classList.add('editing-mode');
                         if (pfpOverlay) pfpOverlay.style.display = 'flex';
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         editBtn.textContent = 'SAVE CHANGES';
                         editBtn.style.borderColor = 'var(--neon-green)';
                         editBtn.style.color = 'var(--neon-green)';
-                        
+
                         if (typeof window.logTerminal === 'function') {
                             window.logTerminal("CREDENTIALS EDITOR DEPLOYED. CLICK PFP TO CYCLE AVATAR SCHEMATICS.");
                         }
@@ -165,53 +165,53 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (typeof window.playSfx === 'function') {
                             window.playSfx('confirm');
                         }
-                        
+
                         // Save changes
                         const newName = usernameInput.value.trim().toUpperCase();
                         if (newName) {
                             localStorage.setItem('playerName', newName);
                         }
-                        
+
                         const newEmail = emailInput.value.trim();
                         if (newEmail) {
                             localStorage.setItem('playerEmail', newEmail);
                         }
-                        
+
                         const phoneInput = document.getElementById('acc-phone-input');
                         if (phoneInput) {
                             localStorage.setItem('playerPhone', phoneInput.value.trim());
                             phoneInput.setAttribute('readonly', 'true');
                         }
-                        
+
                         const dobInput = document.getElementById('acc-dob-input');
                         if (dobInput) {
                             localStorage.setItem('playerDob', dobInput.value);
                             dobInput.setAttribute('readonly', 'true');
                             dobInput.style.cursor = 'default';
                         }
-                        
+
                         const genderSelect = document.getElementById('acc-gender-select');
                         if (genderSelect) {
                             localStorage.setItem('playerGender', genderSelect.value);
                             genderSelect.setAttribute('disabled', 'true');
                             genderSelect.style.cursor = 'default';
                         }
-                        
+
                         const addressInput = document.getElementById('acc-address-input');
                         if (addressInput) {
                             localStorage.setItem('playerAddress', addressInput.value.trim());
                             addressInput.setAttribute('readonly', 'true');
                         }
-                        
+
                         localStorage.setItem('playerAvatarIndex', currentAvatarIndex);
 
                         if (typeof window.logTerminal === 'function') {
                             window.logTerminal("USER CREDENTIALS SAVED AND SYNCHRONIZED.");
                         }
-                        
+
                         usernameInput.setAttribute('readonly', 'true');
                         emailInput.setAttribute('readonly', 'true');
-                        
+
                         // Reset PFP edit state
                         if (pfpFrame) pfpFrame.classList.remove('editing-mode');
                         if (pfpOverlay) pfpOverlay.style.display = 'none';
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         editBtn.textContent = 'EDIT PROFILE';
                         editBtn.style.borderColor = '';
                         editBtn.style.color = '';
-                        
+
                         // Force a small reload so navbar and page updates with new data
                         setTimeout(() => {
                             window.location.reload();
@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 400);
             });
         }
-        
+
         if (typeof window.logTerminal === 'function') {
             window.logTerminal(`RETRIEVED OPERATIVE CREDENTIALS FOR PLAYER: ${savedPlayerName}`);
         }

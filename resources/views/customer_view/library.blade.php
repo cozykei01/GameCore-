@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.customer_view.app')
 
 @section('content')
 <div class="storefront-container" style="padding-top: 10px;">

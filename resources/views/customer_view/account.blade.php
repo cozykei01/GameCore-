@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.customer_view.app')
 
 @push('styles')
 <link href="{{ asset('css/customer_view/account.css') }}" rel="stylesheet">

@@ -11,17 +11,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
     
     <!-- Scripts & Styles -->
-    <link rel="stylesheet" href="{{ asset('css/layouts/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/layouts/navbar.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/layouts/cart_drawer.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/layouts/cart_badge.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/layouts/notification_drawer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/customer_view/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/customer_view/navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/customer_view/cart_drawer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/customer_view/cart_badge.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/customer_view/notification_drawer.css') }}">
     
-    <script src="{{ asset('js/layouts/app.js') }}" defer></script>
-    <script src="{{ asset('js/layouts/navbar.js') }}" defer></script>
-    <script src="{{ asset('js/layouts/cart_drawer.js') }}" defer></script>
-    <script src="{{ asset('js/layouts/cart_badge.js') }}" defer></script>
-    <script src="{{ asset('js/layouts/notification_drawer.js') }}" defer></script>
+    <script src="{{ asset('js/layouts/customer_view/app.js') }}" defer></script>
+    <script src="{{ asset('js/layouts/customer_view/navbar.js') }}" defer></script>
+    <script src="{{ asset('js/layouts/customer_view/cart_drawer.js') }}" defer></script>
+    <script src="{{ asset('js/layouts/customer_view/cart_badge.js') }}" defer></script>
+    <script src="{{ asset('js/layouts/customer_view/notification_drawer.js') }}" defer></script>
     @stack('styles')
 </head>
 <body class="crt-screen">
@@ -31,8 +31,8 @@
     
     <div class="hud-main-wrapper">
         <!-- Navbar Layout Component -->
-        @if(!Request::is('auth') && !Request::is('admin*'))
-            @include('layouts.navbar')
+        @if(!Request::is('auth'))
+            @include('layouts.customer_view.navbar')
         @endif
         
         <!-- Main Content Slot -->
@@ -42,9 +42,9 @@
     </div>
 
     <!-- Global Cart Drawer Component -->
-    @if(!Request::is('auth') && !Request::is('admin*'))
-        @include('layouts.cart_drawer')
-        @include('layouts.notification_drawer')
+    @if(!Request::is('auth'))
+        @include('layouts.customer_view.cart_drawer')
+        @include('layouts.customer_view.notification_drawer')
     @endif
 
     <!-- Background Cyber Grid Effect -->
