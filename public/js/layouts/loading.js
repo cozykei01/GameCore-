@@ -3,7 +3,7 @@
  * Layout-Specific Component Interactions
  */
 
-window.triggerLoadingScreen = (onComplete) => {
+window.triggerLoadingScreen = (onComplete, welcomeMessage) => {
     const authMainPanel = document.getElementById('auth-main-panel');
     const authLoadingOverlay = document.getElementById('auth-loading');
     
@@ -29,7 +29,7 @@ window.triggerLoadingScreen = (onComplete) => {
                 
                 if (progressBar) progressBar.style.width = '100%';
                 if (percentageText) percentageText.textContent = '100%';
-                if (statusText) statusText.textContent = 'CONNECTION COMPLETED. ACCESS GRANTED.';
+                if (statusText) statusText.textContent = welcomeMessage || 'CONNECTION COMPLETED. ACCESS GRANTED.';
                 
                 setTimeout(() => {
                     onComplete();

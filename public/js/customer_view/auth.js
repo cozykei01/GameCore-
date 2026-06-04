@@ -82,9 +82,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('form-login');
     const registerForm = document.getElementById('form-register');
 
-    const triggerLoadingScreen = (onComplete) => {
+    const triggerLoadingScreen = (onComplete, welcomeMessage) => {
         if (typeof window.triggerLoadingScreen === 'function') {
-            window.triggerLoadingScreen(onComplete);
+            window.triggerLoadingScreen(onComplete, welcomeMessage);
         } else {
             onComplete();
         }
@@ -110,12 +110,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 800);
 
             setTimeout(() => {
-                logToHud(`CONNECTION ESTABLISHED. SYSTEM GRANTED PLAYER PATHWAYS.`);
+                const welcomeMsg = window.getLoginWelcomeMessage ? window.getLoginWelcomeMessage(playerName) : `WELCOME BACK PLAYER ${playerName}`;
+                logToHud(welcomeMsg);
+                sessionStorage.setItem('welcomeMessage', welcomeMsg);
                 // Simulate login redirection
                 setTimeout(() => {
                     triggerLoadingScreen(() => {
                         window.location.href = '/';
-                    });
+                    }, welcomeMsg);
                 }, 800);
             }, 1800);
         });
@@ -141,12 +143,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 800);
 
             setTimeout(() => {
-                logToHud(`REGISTRATION COMPLETE. WELCOME TO THE GAMECORE NETWORK, PLAYER.`);
+                const welcomeMsg = window.getRegisterWelcomeMessage ? window.getRegisterWelcomeMessage(username) : `WELCOME PLAYER ${username}`;
+                logToHud(welcomeMsg);
+                sessionStorage.setItem('welcomeMessage', welcomeMsg);
                 // Simulate auto login and redirect
                 setTimeout(() => {
                     triggerLoadingScreen(() => {
                         window.location.href = '/';
-                    });
+                    }, welcomeMsg);
                 }, 800);
             }, 1800);
         });

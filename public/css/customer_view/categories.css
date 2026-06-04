@@ -4,56 +4,136 @@
  */
 
 /* ==========================================================================
-   CATEGORIES SPLIT CONTENT SIDEBAR LAYOUT
+   CATEGORIES HORIZONTAL FILTER LAYOUT
    ========================================================================== */
 .categories-layout {
     display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+}
+
+.categories-filter-bar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 25px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    box-shadow: inset 0 0 15px rgba(0, 128, 106, 0.15);
+    position: relative;
+    gap: 15px;
+}
+
+.filter-columns {
+    display: flex;
+    flex-wrap: wrap;
     gap: 30px;
     width: 100%;
     align-items: flex-start;
 }
 
-.categories-sidebar {
-    width: 260px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 25px 20px;
-    background-color: var(--bg-panel);
-    border: 1px solid var(--border-color);
-}
-
-.categories-sidebar .column-subtitle {
-    margin-bottom: 22px;
-}
-
-.sidebar-filters {
+.filter-col {
+    flex: 1;
+    min-width: 180px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.filter-col.main-col {
+    flex: 1.3;
+    min-width: 220px;
+}
+
+.filter-actions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     width: 100%;
 }
 
-.filter-tab.vertical {
+.filter-actions-labels {
+    display: flex;
+    justify-content: space-around;
     width: 100%;
-    justify-content: flex-start;
-    border: 1px solid transparent;
-    padding: 12px 18px;
-    text-align: left;
-    background-color: rgba(0, 128, 106, 0.02);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    padding: 0 5px;
 }
 
-.filter-tab.vertical:hover {
-    color: var(--text-color);
-    border-color: var(--border-color);
-    background-color: rgba(0, 255, 213, 0.02);
+.filter-actions-labels span {
+    flex: 1;
+    text-align: center;
 }
 
-.filter-tab.vertical.active {
+.filter-actions-group {
+    display: flex;
+    border: 1px solid var(--border-color);
+    background-color: rgba(0, 15, 15, 0.9);
+    height: 38px;
+    width: 100%;
+}
+
+.filter-btn-segment {
+    flex: 1;
+    background: transparent;
+    border: none;
     color: var(--neon-cyan);
-    border-color: var(--neon-cyan-dim);
-    background-color: rgba(0, 255, 213, 0.05);
-    text-shadow: 0 0 5px rgba(0, 255, 213, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.filter-btn-segment:not(:last-child) {
+    border-right: 1px solid var(--border-color);
+}
+
+.filter-btn-segment:hover {
+    background-color: var(--neon-cyan);
+    color: var(--bg-dark);
+    box-shadow: 0 0 10px rgba(0, 255, 213, 0.4);
+}
+
+.filter-btn-segment:active {
+    transform: scale(0.96);
+}
+
+
+
+.filter-expanded-row {
+    border-top: 1px dashed var(--border-color);
+    padding-top: 20px;
+    margin-top: 5px;
+    width: 100%;
+    animation: expand-fade-in 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes expand-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.expanded-filters-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr 1fr;
+    gap: 30px;
+    width: 100%;
+}
+
+.expanded-search {
+    display: flex;
+    flex-direction: column;
 }
 
 .categories-main {
@@ -93,14 +173,14 @@
     color: rgba(0, 255, 213, 0.3);
 }
 
-/* Compact searchbar override inside sidebar */
-.categories-sidebar .searchbar-container {
+/* Compact searchbar override inside filter bar */
+.categories-filter-bar .searchbar-container {
     margin-bottom: 0;
     height: 40px;
     padding: 2px 15px;
 }
 
-.categories-sidebar .searchbar-container input {
+.categories-filter-bar .searchbar-container input {
     font-size: 0.9rem;
     letter-spacing: 1px;
 }
@@ -247,7 +327,12 @@
         gap: 20px;
     }
 
-    .categories-sidebar {
+    .categories-filter-bar {
         width: 100% !important;
+    }
+
+    .expanded-filters-grid {
+        grid-template-columns: 1fr !important;
+        gap: 15px;
     }
 }

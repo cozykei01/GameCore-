@@ -1,4 +1,4 @@
-<!-- Full-screen Loading Overlay Module -->
+<!-- Full-screen Loading Overlay -->
 <div class="auth-loading-overlay" id="auth-loading">
     <div class="loading-panel hud-panel">
         <div class="tech-corner top-left"></div>

@@ -67,6 +67,37 @@
     </div>
     @endif
 
+    <!-- Welcome Modal Dialog -->
+    @if(!Request::is('auth'))
+    <div id="welcome-modal" class="warning-modal-overlay" style="background-color: rgba(2, 11, 10, 0.9);">
+        <div class="warning-modal-box hud-panel" style="border-color: var(--neon-cyan) !important; box-shadow: 0 0 25px rgba(0, 255, 213, 0.25), inset 0 0 15px rgba(0, 255, 213, 0.15) !important;">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+            
+            <div class="warning-header">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--neon-cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px var(--neon-cyan));">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span class="warning-title text-glow" style="color: var(--neon-cyan) !important;">LINK ESTABLISHED</span>
+            </div>
+            
+            <div class="warning-body">
+                <p class="warning-desc" id="welcome-modal-message">WELCOME PLAYER</p>
+                <p class="warning-subtext">Operative authentication protocol compiled successfully. Network data synchronization ready.</p>
+            </div>
+            
+            <div class="warning-footer">
+                <button class="warning-btn clickable" id="welcome-modal-btn" style="background-color: var(--neon-cyan); border-color: var(--neon-cyan); color: var(--bg-dark); width: 100%; box-shadow: 0 0 10px rgba(0, 255, 213, 0.3);">
+                    INITIALIZE SYSTEM
+                </button>
+            </div>
+        </div>
+    </div>
+    @endif
+
     @stack('scripts')
 </body>
 </html>

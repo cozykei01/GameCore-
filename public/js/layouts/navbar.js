@@ -270,4 +270,46 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // -------------------------------------------------------------
+    // Welcome Modal Trigger
+    // -------------------------------------------------------------
+    const welcomeMsg = sessionStorage.getItem('welcomeMessage');
+    const welcomeModal = document.getElementById('welcome-modal');
+    if (welcomeMsg && welcomeModal) {
+        sessionStorage.removeItem('welcomeMessage'); // Clear it immediately
+        
+        // Update the message text inside the modal
+        const messageEl = document.getElementById('welcome-modal-message');
+        if (messageEl) {
+            messageEl.textContent = welcomeMsg;
+        }
+        
+        // Show the modal
+        welcomeModal.style.display = 'flex';
+        
+        // Play alert synthesized confirmation sound
+        if (typeof window.playSfx === 'function') {
+            setTimeout(() => window.playSfx('click'), 100);
+            setTimeout(() => window.playSfx('confirm'), 250);
+        }
+        
+        // Add click listener to the button to close the modal
+        const btn = document.getElementById('welcome-modal-btn');
+        if (btn) {
+            btn.addEventListener('click', () => {
+                welcomeModal.style.display = 'none';
+                if (typeof window.playSfx === 'function') {
+                    window.playSfx('confirm');
+                }
+            });
+            
+            // Add hover sound to button
+            btn.addEventListener('mouseenter', () => {
+                if (typeof window.playSfx === 'function') {
+                    window.playSfx('hover');
+                }
+            });
+        }
+    }
 });

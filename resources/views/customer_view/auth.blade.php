@@ -7,28 +7,14 @@
 
 @push('scripts')
     <script src="{{ asset('js/layouts/loading.js') }}" defer></script>
+    <script src="{{ asset('js/messages/login/welcome.js') }}" defer></script>
+    <script src="{{ asset('js/messages/register/welcome.js') }}" defer></script>
     <script src="{{ asset('js/customer_view/auth.js') }}" defer></script>
 @endpush
 
 @section('content')
 <div class="auth-wrapper">
-    <!-- Full-screen Loading Overlay -->
-    <div class="auth-loading-overlay" id="auth-loading">
-        <div class="loading-panel hud-panel">
-            <div class="tech-corner top-left"></div>
-            <div class="tech-corner bottom-right"></div>
-            
-            <h2 class="loading-title text-glow">INITIALIZING SECURE LINK...</h2>
-            <div class="loading-bar-wrapper">
-                <div class="loading-bar-progress" id="loading-bar"></div>
-                <div class="loading-bar-scanlines"></div>
-            </div>
-            <div class="loading-stats">
-                <span class="loading-status" id="loading-status">ESTABLISHING QUANTUM LINK...</span>
-                <span class="loading-percentage" id="loading-percentage">0%</span>
-            </div>
-        </div>
-    </div>
+    @include('layouts.loading')
 
     <div class="auth-container hud-panel" id="auth-main-panel">
         <div class="tech-corner top-left"></div>

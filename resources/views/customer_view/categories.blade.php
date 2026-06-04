@@ -14,143 +14,176 @@
 
     <!-- Categories Split Layout -->
     <div class="categories-layout">
-        <!-- Left Sidebar inside Content Section -->
-        <aside class="categories-sidebar hud-panel">
+        <!-- Top Horizontal Filter Bar -->
+        <div class="categories-filter-bar hud-panel">
             <div class="tech-corner top-left"></div>
             <div class="tech-corner bottom-right"></div>
             
-            <h3 class="column-subtitle font-glow">| FILTERS</h3>
-            
-            <div class="sidebar-filters">
-                <!-- Search Group -->
-                <div class="filter-group">
-                    <label class="filter-label">SEARCH</label>
-                    <div class="searchbar-container hud-panel">
-                        <div class="tech-corner top-left"></div>
-                        <div class="tech-corner bottom-right"></div>
-                        <input type="text" id="categories-search" placeholder="SEARCH DATABASE..." aria-label="Search Database">
-                        <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
+            <div class="filter-columns">
+                <!-- Column 1: Genres + Actions -->
+                <div class="filter-col main-col">
+                    <div class="filter-group">
+                        <label class="filter-label">Game Genres</label>
+                        <div class="select-wrapper">
+                            <select id="filter-genre">
+                                <option value="">Select Genre</option>
+                                <option value="Action">Action</option>
+                                <option value="Adventure">Adventure</option>
+                                <option value="RPG">RPG</option>
+                                <option value="Strategy">Strategy</option>
+                                <option value="Simulation">Simulation</option>
+                                <option value="Sports & Racing">Sports & Racing</option>
+                                <option value="Horror">Horror</option>
+                                <option value="Survival">Survival</option>
+                                <option value="Casual/party">Casual/party</option>
+                                <option value="platformer">platformer</option>
+                                <option value="Otome">Otome</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-actions-container">
+                        <div class="filter-actions-labels">
+                            <span>Apply</span>
+                            <span>Reset</span>
+                        </div>
+                        <div class="filter-actions-group">
+                            <button type="button" class="filter-btn-segment filter-apply-btn" id="btn-apply-filters" aria-label="Apply Filters">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                                </svg>
+                            </button>
+                            <button type="button" class="filter-btn-segment filter-reset-btn" id="btn-reset-filters" aria-label="Reset Filters">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M23 4v6h-6"></path>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Dropdown 1: GAME TYPE -->
-                <div class="filter-group">
-                    <label class="filter-label">GAME TYPE</label>
-                    <div class="select-wrapper">
-                        <select id="filter-type">
-                            <option value="">Select Type</option>
-                            <option value="Base Game">Base Game</option>
-                            <option value="DLC">DLC</option>
-                            <option value="Bundle">Bundle</option>
-                        </select>
-                        <span class="select-arrow"></span>
+                
+                <!-- Column 2: Devices -->
+                <div class="filter-col">
+                    <div class="filter-group">
+                        <label class="filter-label">Devices</label>
+                        <div class="select-wrapper">
+                            <select id="filter-device">
+                                <option value="">Select Device</option>
+                                <option value="Desktop">Desktop</option>
+                                <option value="laptop">laptop</option>
+                                <option value="mobile">mobile</option>
+                                <option value="consoles">consoles</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Dropdown 2: GENRES -->
-                <div class="filter-group">
-                    <label class="filter-label">GENRES</label>
-                    <div class="select-wrapper">
-                        <select id="filter-genre">
-                            <option value="">Select Genres</option>
-                            <option value="Sci-Fi">Sci-Fi</option>
-                            <option value="Action">Action</option>
-                            <option value="RPG">RPG</option>
-                        </select>
-                        <span class="select-arrow"></span>
+                
+                <!-- Column 3: OS -->
+                <div class="filter-col">
+                    <div class="filter-group">
+                        <label class="filter-label">OS</label>
+                        <div class="select-wrapper">
+                            <select id="filter-os">
+                                <option value="">Select OS</option>
+                                <option value="window">window</option>
+                                <option value="Linux">Linux</option>
+                                <option value="iOS">iOS</option>
+                                <option value="Android">Android</option>
+                                <option value="PlayStation">PlayStation</option>
+                                <option value="x-box">x-box</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Dropdown 3: TAGS -->
-                <div class="filter-group">
-                    <label class="filter-label">TAGS</label>
-                    <div class="select-wrapper">
-                        <select id="filter-tag">
-                            <option value="">Select Tags</option>
-                            <option value="Singleplayer">Singleplayer</option>
-                            <option value="Multiplayer">Multiplayer</option>
-                            <option value="Co-Op">Co-Op</option>
-                            <option value="Stealth">Stealth</option>
-                            <option value="Strategy">Strategy</option>
-                            <option value="Survival">Survival</option>
-                        </select>
-                        <span class="select-arrow"></span>
-                    </div>
-                </div>
-
-                <!-- Dropdown 4: YEAR -->
-                <div class="filter-group">
-                    <label class="filter-label">YEAR</label>
-                    <div class="select-wrapper">
-                        <select id="filter-year">
-                            <option value="">Any year</option>
-                            <option value="2025">2025</option>
-                            <option value="2026">2026</option>
-                        </select>
-                        <span class="select-arrow"></span>
-                    </div>
-                </div>
-
-                <!-- Dropdown 5: STATUS -->
-                <div class="filter-group">
-                    <label class="filter-label">STATUS</label>
-                    <div class="select-wrapper">
-                        <select id="filter-status">
-                            <option value="">Any Status</option>
-                            <option value="Available">Available</option>
-                            <option value="Pre-Order">Pre-Order</option>
-                        </select>
-                        <span class="select-arrow"></span>
-                    </div>
-                </div>
-
-                <!-- Dropdown 6: PRICE -->
-                <div class="filter-group">
-                    <label class="filter-label">PRICE</label>
-                    <div class="select-wrapper">
-                        <select id="filter-price">
-                            <option value="">Any Price</option>
-                            <option value="under20">Under $20.00</option>
-                            <option value="under30">Under $30.00</option>
-                            <option value="under40">Under $40.00</option>
-                            <option value="above40">$40.00 & Above</option>
-                        </select>
-                        <span class="select-arrow"></span>
-                    </div>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="filter-actions-row">
-                    <div class="action-btn-col">
-                        <span class="action-btn-label">APPLY</span>
-                        <button type="button" class="sidebar-action-btn apply-btn" id="btn-apply-filters" aria-label="Apply Filters">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-                            </svg>
-                        </button>
-                    </div>
-                    <div class="action-btn-col">
-                        <span class="action-btn-label">RESET</span>
-                        <button type="button" class="sidebar-action-btn reset-btn" id="btn-reset-filters" aria-label="Reset Filters">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M23 4v6h-6"></path>
-                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-                            </svg>
-                        </button>
+                
+                <!-- Column 4: Game Types -->
+                <div class="filter-col">
+                    <div class="filter-group">
+                        <label class="filter-label">Game Types</label>
+                        <div class="select-wrapper">
+                            <select id="filter-gametype">
+                                <option value="">Select Type</option>
+                                <option value="Single-player">Single-player</option>
+                                <option value="Multi-player">Multi-player</option>
+                                <option value="Co-op">Co-op</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </aside>
+            
+            <!-- Second Row (Search + Price + Year + Status) -->
+            <div class="filter-expanded-row" id="filter-expanded-section">
+                <div class="expanded-filters-grid">
+                    <!-- Search Filter -->
+                    <div class="filter-group expanded-search">
+                        <label class="filter-label">SEARCH DATABASE</label>
+                        <div class="searchbar-container hud-panel">
+                            <div class="tech-corner top-left"></div>
+                            <div class="tech-corner bottom-right"></div>
+                            <input type="text" id="categories-search" placeholder="SEARCH DATABASE..." aria-label="Search Database">
+                            <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">PRICE TIER</label>
+                        <div class="select-wrapper">
+                            <select id="filter-price">
+                                <option value="">Any Price</option>
+                                <option value="under20">Under $20.00</option>
+                                <option value="under30">Under $30.00</option>
+                                <option value="under40">Under $40.00</option>
+                                <option value="above40">$40.00 & Above</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
+                    </div>
+
+                    <!-- Year Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Year</label>
+                        <div class="select-wrapper">
+                            <select id="filter-year">
+                                <option value="">Any year</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Status</label>
+                        <div class="select-wrapper">
+                            <select id="filter-status">
+                                <option value="">Any Status</option>
+                                <option value="Available">Available</option>
+                                <option value="Pre-Order">Pre-Order</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- Right Content Section -->
         <div class="categories-main">
             <!-- Games Grid -->
             <div class="game-grid">
                 <!-- Game Card 1 -->
-                <div class="game-card hud-panel" data-genre="Sci-Fi" data-type="Base Game" data-tags="Singleplayer, Space" data-year="2025" data-status="Available">
+                <div class="game-card hud-panel" data-genre="Action" data-device="Desktop, laptop" data-os="window, Linux, iOS" data-gametype="Single-player" data-year="2025" data-status="Available">
                     <div class="tech-corner top-left"></div>
                     <div class="tech-corner bottom-right"></div>
                     <div class="card-media">
@@ -186,7 +219,7 @@
                 </div>
 
                 <!-- Game Card 2 -->
-                <div class="game-card hud-panel" data-genre="Action" data-type="DLC" data-tags="Multiplayer, Stealth" data-year="2026" data-status="Available">
+                <div class="game-card hud-panel" data-genre="Action" data-device="Desktop, laptop, mobile" data-os="window, Linux, iOS, Android" data-gametype="Multi-player" data-year="2026" data-status="Available">
                     <div class="tech-corner top-left"></div>
                     <div class="tech-corner bottom-right"></div>
                     <div class="card-media">
@@ -222,7 +255,7 @@
                 </div>
 
                 <!-- Game Card 3 -->
-                <div class="game-card hud-panel" data-genre="RPG" data-type="Base Game" data-tags="Singleplayer, Classic" data-year="2026" data-status="Pre-Order">
+                <div class="game-card hud-panel" data-genre="RPG" data-device="Desktop, laptop, consoles" data-os="window, Linux, iOS, PlayStation, x-box" data-gametype="Single-player" data-year="2026" data-status="Pre-Order">
                     <div class="tech-corner top-left"></div>
                     <div class="tech-corner bottom-right"></div>
                     <div class="card-media">
@@ -258,7 +291,7 @@
                 </div>
 
                 <!-- Game Card 4 -->
-                <div class="game-card hud-panel" data-genre="Sci-Fi" data-type="Base Game" data-tags="Multiplayer, Strategy" data-year="2025" data-status="Available">
+                <div class="game-card hud-panel" data-genre="Strategy" data-device="Desktop, laptop" data-os="window, Linux, iOS" data-gametype="Multi-player" data-year="2025" data-status="Available">
                     <div class="tech-corner top-left"></div>
                     <div class="tech-corner bottom-right"></div>
                     <div class="card-media">
@@ -294,7 +327,7 @@
                 </div>
 
                 <!-- Game Card 5 -->
-                <div class="game-card hud-panel" data-genre="Action" data-type="Base Game" data-tags="Singleplayer, Co-Op" data-year="2025" data-status="Available">
+                <div class="game-card hud-panel" data-genre="Action" data-device="Desktop, consoles" data-os="window, Linux, iOS, PlayStation, x-box" data-gametype="Co-op" data-year="2025" data-status="Available">
                     <div class="tech-corner top-left"></div>
                     <div class="tech-corner bottom-right"></div>
                     <div class="card-media">
@@ -330,7 +363,7 @@
                 </div>
 
                 <!-- Game Card 6 -->
-                <div class="game-card hud-panel" data-genre="RPG" data-type="Bundle" data-tags="Singleplayer, Survival" data-year="2026" data-status="Pre-Order">
+                <div class="game-card hud-panel" data-genre="Survival" data-device="Desktop, laptop, consoles" data-os="window, Linux, iOS, PlayStation, x-box" data-gametype="Single-player" data-year="2026" data-status="Pre-Order">
                     <div class="tech-corner top-left"></div>
                     <div class="tech-corner bottom-right"></div>
                     <div class="card-media">

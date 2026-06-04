@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Attach hover/click sfx listeners to filters and buttons
     const attachInteractiveListeners = () => {
         // Hover listeners
-        document.querySelectorAll('select, .sidebar-action-btn, .buy-btn, .action-btn, #categories-search').forEach(el => {
+        document.querySelectorAll('select, .sidebar-action-btn, .buy-btn, .action-btn, #categories-search, .filter-btn-segment').forEach(el => {
             el.addEventListener('mouseenter', playHoverSfx);
         });
 
@@ -44,9 +44,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Filtering Logic
     // -------------------------------------------------------------
     const searchInput = document.getElementById('categories-search');
-    const selectType = document.getElementById('filter-type');
     const selectGenre = document.getElementById('filter-genre');
-    const selectTag = document.getElementById('filter-tag');
+    const selectDevice = document.getElementById('filter-device');
+    const selectOs = document.getElementById('filter-os');
+    const selectGameType = document.getElementById('filter-gametype');
     const selectYear = document.getElementById('filter-year');
     const selectStatus = document.getElementById('filter-status');
     const selectPrice = document.getElementById('filter-price');
@@ -58,9 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const runFiltering = () => {
         const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-        const typeVal = selectType ? selectType.value : '';
         const genreVal = selectGenre ? selectGenre.value.toLowerCase() : '';
-        const tagVal = selectTag ? selectTag.value.toLowerCase() : '';
+        const deviceVal = selectDevice ? selectDevice.value.toLowerCase() : '';
+        const osVal = selectOs ? selectOs.value.toLowerCase() : '';
+        const gameTypeVal = selectGameType ? selectGameType.value.toLowerCase() : '';
         const yearVal = selectYear ? selectYear.value : '';
         const statusVal = selectStatus ? selectStatus.value.toLowerCase() : '';
         const priceVal = selectPrice ? selectPrice.value : '';
@@ -71,9 +73,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const title = card.querySelector('.card-title').textContent.toLowerCase();
             const desc = card.querySelector('.card-desc').textContent.toLowerCase();
             
-            const cardType = card.dataset.type || '';
             const cardGenre = card.dataset.genre || '';
-            const cardTags = card.dataset.tags || '';
+            const cardDevice = card.dataset.device || '';
+            const cardOs = card.dataset.os || '';
+            const cardGameType = card.dataset.gametype || '';
             const cardYear = card.dataset.year || '';
             const cardStatus = card.dataset.status || '';
 
@@ -82,9 +85,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Matching criteria
             const matchSearch = title.includes(query) || desc.includes(query);
-            const matchType = !typeVal || cardType === typeVal;
             const matchGenre = !genreVal || cardGenre.toLowerCase() === genreVal;
-            const matchTag = !tagVal || cardTags.toLowerCase().includes(tagVal);
+            const matchDevice = !deviceVal || cardDevice.toLowerCase().split(',').map(s => s.trim()).includes(deviceVal);
+            const matchOs = !osVal || cardOs.toLowerCase().split(',').map(s => s.trim()).includes(osVal);
+            const matchGameType = !gameTypeVal || cardGameType.toLowerCase() === gameTypeVal;
             const matchYear = !yearVal || cardYear === yearVal;
             const matchStatus = !statusVal || cardStatus.toLowerCase() === statusVal;
 
@@ -99,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 matchPrice = priceNum >= 40;
             }
 
-            if (matchSearch && matchType && matchGenre && matchTag && matchYear && matchStatus && matchPrice) {
+            if (matchSearch && matchGenre && matchDevice && matchOs && matchGameType && matchYear && matchStatus && matchPrice) {
                 card.style.display = 'flex';
                 void card.offsetWidth;
                 card.style.opacity = '1';
@@ -130,9 +134,10 @@ document.addEventListener('DOMContentLoaded', () => {
             playConfirmSfx();
             // Clear inputs
             if (searchInput) searchInput.value = '';
-            if (selectType) selectType.value = '';
             if (selectGenre) selectGenre.value = '';
-            if (selectTag) selectTag.value = '';
+            if (selectDevice) selectDevice.value = '';
+            if (selectOs) selectOs.value = '';
+            if (selectGameType) selectGameType.value = '';
             if (selectYear) selectYear.value = '';
             if (selectStatus) selectStatus.value = '';
             if (selectPrice) selectPrice.value = '';
@@ -155,6 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
             runFiltering();
         });
     }
+
+
 
     // -------------------------------------------------------------
     // Purchase & More Buttons Event Handlers
