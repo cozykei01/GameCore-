@@ -1,0 +1,250 @@
+/*
+ * GAMECORE Admin Command Center Dashboard Style Sheet
+ */
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 10px 5px 30px 5px;
+}
+
+.dashboard-title-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.title-indicator {
+    width: 6px;
+    height: 32px;
+    background-color: var(--neon-cyan);
+    box-shadow: 0 0 12px var(--neon-cyan);
+}
+
+.dashboard-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(0, 255, 213, 0.3);
+}
+
+/* 4-Column Grid for Metrics */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.metric-card {
+    padding: 22px;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.metric-title {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.metric-value {
+    font-size: 2.1rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    letter-spacing: 1px;
+    margin: 12px 0 6px 0;
+}
+
+.metric-subtext {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+/* Custom coloring for warnings/alerts in metrics */
+.metric-card.alert {
+    border-color: rgba(255, 170, 0, 0.4);
+    box-shadow: inset 0 0 10px rgba(255, 170, 0, 0.05);
+}
+
+.metric-card.alert .metric-value {
+    color: #ffaa00;
+    text-shadow: 0 0 8px rgba(255, 170, 0, 0.4);
+}
+
+.metric-card.alert .metric-subtext {
+    color: rgba(255, 170, 0, 0.85);
+}
+
+/* Bottom Split Section */
+.details-section {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+}
+
+.details-panel {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 380px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 12px;
+}
+
+.panel-title {
+    font-size: 1.15rem;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.export-btn {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.export-btn:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan-mute);
+}
+
+/* Table styling */
+.transactions-table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.transactions-table th {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.transactions-table td {
+    padding: 14px 15px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(0, 128, 106, 0.15);
+}
+
+.transactions-table tr:hover td {
+    background-color: rgba(0, 255, 213, 0.015);
+}
+
+.status-success {
+    color: var(--neon-green);
+    text-shadow: 0 0 5px var(--neon-green-glow);
+    font-weight: bold;
+}
+
+.status-failed {
+    color: var(--neon-red);
+    text-shadow: 0 0 5px var(--neon-red-glow);
+    font-weight: bold;
+}
+
+/* Player Tickets section */
+.tickets-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ticket-item {
+    border: 1px solid rgba(0, 128, 106, 0.3);
+    padding: 15px;
+    background-color: rgba(0, 128, 106, 0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ticket-id {
+    font-size: 0.9rem;
+    color: var(--neon-cyan);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.ticket-badge {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.ticket-badge.pending {
+    background-color: rgba(255, 170, 0, 0.15);
+    border: 1px solid #ffaa00;
+    color: #ffaa00;
+}
+
+.ticket-badge.urgent {
+    background-color: rgba(255, 0, 85, 0.15);
+    border: 1px solid var(--neon-red);
+    color: var(--neon-red);
+}
+
+.ticket-content {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    line-height: 1.4;
+    font-style: italic;
+}
+
+.ticket-author {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    align-self: flex-end;
+}
+
+@media (max-width: 1200px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .details-section {
+        grid-template-columns: 1fr;
+    }
+}

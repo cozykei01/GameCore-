@@ -1,0 +1,106 @@
+/*
+ * GAMECORE Admin HUD Navbar Style Sheet
+ */
+
+.admin-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    height: 60px;
+    box-sizing: border-box;
+}
+
+.navbar-path {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.path-divider {
+    color: var(--border-color);
+}
+
+.path-current {
+    color: var(--neon-cyan);
+}
+
+.navbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    padding: 4px;
+    background-color: rgba(0, 128, 106, 0.1);
+}
+
+.user-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-label {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+.user-name {
+    font-size: 0.85rem;
+    color: var(--neon-cyan);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.vertical-divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--border-color);
+}
+
+/* System status badge - rightmost element */
+.system-status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border-color);
+    background-color: rgba(0, 128, 106, 0.05);
+    padding: 5px 12px;
+    height: 30px;
+}
+
+.system-status-badge .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--neon-green);
+    box-shadow: 0 0 6px var(--neon-green);
+    animation: flash-green 1.5s infinite alternate;
+}
+
+.status-badge-text {
+    font-size: 0.8rem;
+    color: var(--neon-green);
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 5px var(--neon-green-glow);
+}
+
+@keyframes flash-green {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}

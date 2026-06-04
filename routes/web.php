@@ -10,6 +10,10 @@ Route::get('/settings', function () {
     return view('customer_view.settings');
 });
 
+Route::get('/admin', function () {
+    return view('admin_view.dashboard');
+});
+
 Route::get('/categories', function () {
     return view('customer_view.categories');
 });

@@ -1,0 +1,70 @@
+<aside class="admin-sidebar hud-panel">
+    <!-- Corner Tech Deco -->
+    <div class="tech-corner top-left"></div>
+    <div class="tech-corner top-right"></div>
+    <div class="tech-corner bottom-left"></div>
+    <div class="tech-corner bottom-right"></div>
+
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+        <div class="brand-row">
+            <div class="brand-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--neon-cyan)" stroke-width="2" style="filter: drop-shadow(0 0 5px var(--neon-cyan));">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title text-glow">GAMECORE</span>
+                <span class="brand-subtitle">SCHOOL_PROJECT</span>
+            </div>
+        </div>
+        <div class="version-row">
+            <span class="version-tag text-dim">SYS_VER: 1.0.4</span>
+        </div>
+    </div>
+
+    <div class="tech-line-double"></div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-menu">
+        <span class="menu-label text-dim">MAIN MENU</span>
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="menu-item active">
+                    <a href="{{ url('/admin') }}" class="menu-link js-admin-nav-link" data-sound="hover">
+                        <span class="bullet-square filled"></span>
+                        <span class="link-text">DASHBOARD</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link js-admin-nav-link" data-sound="hover">
+                        <span class="bullet-square"></span>
+                        <span class="link-text">INVENTORY</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link js-admin-nav-link" data-sound="hover">
+                        <span class="bullet-square"></span>
+                        <span class="link-text">OPERATIVES</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link js-admin-nav-link" data-sound="hover">
+                        <span class="bullet-square"></span>
+                        <span class="link-text">SYSTEM</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <span class="conn-label text-dim">CONNECTION</span>
+        <div class="conn-status">
+            <span class="status-text text-glow-green">STABLE</span>
+            <span class="status-dot-green"></span>
+        </div>
+    </div>
+</aside>

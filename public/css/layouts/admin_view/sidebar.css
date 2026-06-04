@@ -1,0 +1,182 @@
+/*
+ * GAMECORE Admin HUD Sidebar Style Sheet
+ */
+
+.admin-sidebar {
+    width: 280px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.brand-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+}
+
+.brand-subtitle {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-top: -3px;
+}
+
+.version-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.version-tag {
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+}
+
+/* Double divider line */
+.tech-line-double {
+    height: 4px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.sidebar-menu {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-label {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-item {
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    transition: all 0.2s ease;
+}
+
+/* Bullet Square */
+.bullet-square {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--neon-cyan);
+    background-color: transparent;
+    transition: all 0.2s ease;
+}
+
+.bullet-square.filled {
+    background-color: var(--neon-cyan);
+    box-shadow: 0 0 6px var(--neon-cyan);
+}
+
+/* Active Highlight Style */
+.menu-item.active {
+    border: 1px solid var(--neon-cyan);
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 213, 0.03) 0px,
+        rgba(0, 255, 213, 0.03) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    box-shadow: inset 0 0 8px rgba(0, 255, 213, 0.1);
+}
+
+.menu-item.active .menu-link {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 5px rgba(0, 255, 213, 0.4);
+}
+
+/* Hover States */
+.menu-item:hover:not(.active) {
+    border-color: var(--border-color);
+    background-color: rgba(0, 128, 106, 0.08);
+}
+
+.menu-item:hover:not(.active) .menu-link {
+    color: var(--neon-cyan);
+}
+
+.menu-item:hover:not(.active) .bullet-square {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 4px var(--neon-cyan);
+}
+
+/* Sidebar Footer connected state */
+.sidebar-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 15px;
+}
+
+.conn-label {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+}
+
+.conn-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-text {
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.status-dot-green {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--neon-green);
+    box-shadow: 0 0 6px var(--neon-green);
+}
