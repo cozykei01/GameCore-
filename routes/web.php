@@ -14,6 +14,18 @@ Route::get('/admin', function () {
     return view('admin_view.dashboard');
 });
 
+Route::get('/admin/analytics', function () {
+    return view('admin_view.analytics');
+});
+
+Route::get('/admin/players', function () {
+    return view('admin_view.players');
+});
+
+Route::get('/admin/staff', function () {
+    return view('admin_view.staff');
+});
+
 Route::get('/categories', function () {
     return view('customer_view.categories');
 });

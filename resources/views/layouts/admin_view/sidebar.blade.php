@@ -16,7 +16,6 @@
             </div>
             <div class="brand-text">
                 <span class="brand-title text-glow">GAMECORE</span>
-                <span class="brand-subtitle">SCHOOL_PROJECT</span>
             </div>
         </div>
 
@@ -29,10 +28,28 @@
         <span class="menu-label text-dim">MAIN MENU</span>
         <nav class="sidebar-nav">
             <ul class="nav-list">
-                <li class="menu-item active">
+                <li class="menu-item {{ Request::is('admin') ? 'active' : '' }}">
                     <a href="{{ url('/admin') }}" class="menu-link js-admin-nav-link" data-sound="hover">
-                        <span class="bullet-square filled"></span>
+                        <span class="bullet-square {{ Request::is('admin') ? 'filled' : '' }}"></span>
                         <span class="link-text">DASHBOARD</span>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::is('admin/analytics') ? 'active' : '' }}">
+                    <a href="{{ url('/admin/analytics') }}" class="menu-link js-admin-nav-link" data-sound="hover">
+                        <span class="bullet-square {{ Request::is('admin/analytics') ? 'filled' : '' }}"></span>
+                        <span class="link-text">ANALYTICS</span>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::is('admin/players') ? 'active' : '' }}">
+                    <a href="{{ url('/admin/players') }}" class="menu-link js-admin-nav-link" data-sound="hover">
+                        <span class="bullet-square {{ Request::is('admin/players') ? 'filled' : '' }}"></span>
+                        <span class="link-text">PLAYERS</span>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::is('admin/staff') ? 'active' : '' }}">
+                    <a href="{{ url('/admin/staff') }}" class="menu-link js-admin-nav-link" data-sound="hover">
+                        <span class="bullet-square {{ Request::is('admin/staff') ? 'filled' : '' }}"></span>
+                        <span class="link-text">STAFF</span>
                     </a>
                 </li>
 

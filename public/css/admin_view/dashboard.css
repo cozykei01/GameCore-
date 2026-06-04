@@ -176,6 +176,12 @@
     font-weight: bold;
 }
 
+.status-warning {
+    color: #ffaa00;
+    text-shadow: 0 0 5px rgba(255, 170, 0, 0.4);
+    font-weight: bold;
+}
+
 /* Player Tickets section */
 .tickets-list {
     display: flex;

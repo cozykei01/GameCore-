@@ -1,0 +1,119 @@
+/*
+ * GAMECORE Admin Command Center - Players & Staff Directory Styling
+ */
+
+/* Avatar Image in Table */
+.avatar-td {
+    width: 50px;
+    padding: 8px 15px !important;
+}
+
+.avatar-thumbnail {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    object-fit: cover;
+    background-color: rgba(0, 255, 213, 0.1);
+}
+
+/* Status Badges */
+.status-badge {
+    font-size: 0.7rem;
+    font-family: 'Share Tech Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.status-badge.active {
+    background-color: rgba(57, 255, 20, 0.12);
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    text-shadow: 0 0 5px var(--neon-green-glow);
+}
+
+.status-badge.suspended {
+    background-color: rgba(255, 170, 0, 0.12);
+    border: 1px solid #ffaa00;
+    color: #ffaa00;
+    text-shadow: 0 0 5px rgba(255, 170, 0, 0.35);
+}
+
+.status-badge.banned {
+    background-color: rgba(255, 0, 85, 0.12);
+    border: 1px solid var(--neon-red);
+    color: var(--neon-red);
+    text-shadow: 0 0 5px var(--neon-red-glow);
+}
+
+/* Action Buttons */
+.action-btn-group {
+    display: flex;
+    gap: 8px;
+}
+
+.table-action-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.table-action-btn.edit-btn:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 6px var(--neon-cyan-mute);
+}
+
+.table-action-btn.delete-btn:hover {
+    border-color: var(--neon-red);
+    color: var(--neon-red);
+    box-shadow: 0 0 6px var(--neon-red-glow);
+}
+
+/* Modal styles */
+.modal-overlay {
+    transition: opacity 0.3s ease;
+}
+
+/* Form Styles */
+.filter-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Textarea styling */
+textarea:focus, input:focus, select:focus {
+    outline: none;
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 0 8px var(--neon-cyan-mute);
+}
+
+/* Ensure columns have generous minimum widths and don't wrap text, utilizing the horizontal scrollbar */
+.transactions-table th, 
+.transactions-table td {
+    white-space: nowrap; /* Prevents text wrapping */
+    padding: 12px 18px !important;
+}
+
+/* Specific column minimum widths for Player & Staff Directories */
+.transactions-table th:nth-child(1), .transactions-table td:nth-child(1) { min-width: 80px; }  /* ID */
+.transactions-table th:nth-child(2), .transactions-table td:nth-child(2) { min-width: 80px; }  /* Avatar */
+.transactions-table th:nth-child(3), .transactions-table td:nth-child(3) { min-width: 180px; } /* Name */
+.transactions-table th:nth-child(4), .transactions-table td:nth-child(4) { min-width: 220px; } /* Email */
+.transactions-table th:nth-child(5), .transactions-table td:nth-child(5) { min-width: 150px; } /* Phone */
+.transactions-table th:nth-child(6), .transactions-table td:nth-child(6) { min-width: 100px; } /* Gender */
+.transactions-table th:nth-child(7), .transactions-table td:nth-child(7) { min-width: 120px; } /* DOB */
+.transactions-table th:nth-child(8), .transactions-table td:nth-child(8) { min-width: 280px; } /* Address */
+.transactions-table th:nth-child(9), .transactions-table td:nth-child(9) { min-width: 120px; } /* Status */
+.transactions-table th:nth-child(10), .transactions-table td:nth-child(10) { min-width: 140px; } /* Actions */
+

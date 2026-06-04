@@ -9,7 +9,7 @@
     <!-- Header Title -->
     <div class="dashboard-title-row">
         <div class="title-indicator"></div>
-        <h2 class="dashboard-title text-glow">COMMAND_CENTER CONFIGURATIONS</h2>
+        <h2 class="dashboard-title text-glow">DASHBOARD MONITOR</h2>
     </div>
 
     <!-- 4 Metrics Grid -->
@@ -18,7 +18,7 @@
         <div class="metric-card hud-panel">
             <div class="tech-corner top-left"></div>
             <div class="tech-corner bottom-right"></div>
-            <span class="metric-title">TOTAL SALES</span>
+            <span class="metric-title">DAILY SALES</span>
             <h3 class="metric-value text-glow">84,302</h3>
             <span class="metric-subtext">LIFETIME UNITS SOLD</span>
         </div>
@@ -51,10 +51,41 @@
         </div>
     </div>
 
-    <!-- Bottom details section -->
+    <!-- Player Directory & Status Breakdown section -->
+    <div class="details-section" style="margin-bottom: 10px;">
+        <!-- Access Mode Distribution -->
+        <div class="details-panel hud-panel" style="min-height: auto; height: 350px;">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner bottom-right"></div>
+            
+            <div class="panel-header">
+                <span class="panel-title">ACCESS METHOD DISTRIBUTION</span>
+            </div>
+
+            <div class="chart-container" style="position: relative; height: 240px; width: 100%; display: flex; justify-content: center; align-items: center; margin-top: 10px;">
+                <canvas id="access-line-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Status Breakdown Chart -->
+        <div class="details-panel hud-panel" style="min-height: auto; height: 350px;">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner bottom-right"></div>
+            
+            <div class="panel-header">
+                <span class="panel-title">CLEARANCE DISTRIBUTION</span>
+            </div>
+
+            <div class="chart-container" style="position: relative; height: 240px; width: 100%; display: flex; justify-content: center; align-items: center; margin-top: 10px;">
+                <canvas id="status-pie-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Relocated Details section (Recent Transactions & Reports & Requests) -->
     <div class="details-section">
         <!-- Transactions Table -->
-        <div class="details-panel hud-panel">
+        <div class="details-panel hud-panel" style="height: 380px;">
             <div class="tech-corner top-left"></div>
             <div class="tech-corner bottom-right"></div>
             
@@ -110,13 +141,13 @@
             </div>
         </div>
 
-        <!-- Player Tickets -->
-        <div class="details-panel hud-panel">
+        <!-- Reports & Requests -->
+        <div class="details-panel hud-panel" style="height: 380px;">
             <div class="tech-corner top-left"></div>
             <div class="tech-corner bottom-right"></div>
             
             <div class="panel-header">
-                <span class="panel-title">PLAYER TICKETS</span>
+                <span class="panel-title">REPORTS & REQUESTS</span>
             </div>
 
             <div class="tickets-list">
@@ -146,5 +177,6 @@
 @endsection
 
 @push('scripts')
+<script src="{{ asset('js/admin_view/chart.js') }}" defer></script>
 <script src="{{ asset('js/admin_view/dashboard.js') }}" defer></script>
 @endpush

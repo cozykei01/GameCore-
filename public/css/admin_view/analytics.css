@@ -1,0 +1,39 @@
+/*
+ * GAMECORE Admin Command Center Analytics Page Style Sheet
+ */
+
+/* Custom styling or overrides for elements on the analytics view */
+.details-section {
+    margin-bottom: 25px;
+}
+
+/* Time Filter Button Styling */
+.time-filter-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    background-color: transparent;
+    border: 1px solid rgba(0, 255, 213, 0.2);
+    color: var(--text-dim);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 6px var(--neon-cyan-mute);
+}
+
+.filter-btn.active {
+    background-color: rgba(0, 255, 213, 0.15);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 8px var(--neon-cyan-mute);
+}

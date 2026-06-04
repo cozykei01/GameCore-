@@ -9,7 +9,17 @@
     <div class="navbar-path">
         <span class="path-root text-dim">SYSTEM</span>
         <span class="path-divider">/</span>
-        <span class="path-current text-glow" id="admin-path-current">DASHBOARD</span>
+        <span class="path-current text-glow" id="admin-path-current">
+            @if(Request::is('admin/analytics'))
+                ANALYTICS
+            @elseif(Request::is('admin/players'))
+                PLAYERS
+            @elseif(Request::is('admin/staff'))
+                STAFF
+            @else
+                DASHBOARD
+            @endif
+        </span>
     </div>
 
     <!-- Right section: Host profile and System Status -->
