@@ -131,12 +131,9 @@
                 <p class="warning-subtext" id="wishlist-confirm-subtext" style="font-size: 0.9rem; color: var(--text-dim); line-height: 1.5; font-family: 'Share Tech Mono', monospace;">Do you want to add this title to your local database records?</p>
             </div>
             
-            <div class="warning-footer" style="display: flex; gap: 15px;">
-                <button class="warning-btn clickable" id="wishlist-confirm-accept" style="background-color: var(--neon-cyan); border-color: var(--neon-cyan); color: var(--bg-dark); flex: 1; box-shadow: 0 0 10px rgba(0, 255, 213, 0.3); font-family: 'Share Tech Mono', monospace; font-weight: bold; padding: 10px; cursor: pointer; border: 1px solid var(--neon-cyan); outline: none;">
-                    CONFIRM LINK
-                </button>
-                <button class="warning-btn clickable" id="wishlist-confirm-cancel" style="background-color: transparent; border-color: var(--border-color); color: var(--text-dim); flex: 1; font-family: 'Share Tech Mono', monospace; font-weight: bold; padding: 10px; cursor: pointer; border: 1px solid var(--border-color); outline: none;">
-                    ABORT
+            <div class="warning-footer">
+                <button class="warning-btn clickable" id="wishlist-confirm-accept" style="background-color: var(--neon-cyan); border-color: var(--neon-cyan); color: var(--bg-dark); width: 100%; box-shadow: 0 0 10px rgba(0, 255, 213, 0.3); font-family: 'Share Tech Mono', monospace; font-weight: bold; padding: 12px; cursor: pointer; border: 1px solid var(--neon-cyan); outline: none; transition: all 0.25s ease;">
+                    OK // RETURN
                 </button>
             </div>
         </div>

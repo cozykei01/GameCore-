@@ -49,9 +49,12 @@
             <h3 class="column-subtitle">AUDIO</h3>
             
             <!-- Master Volume Control -->
-            <div class="control-row clickable js-control-volume" data-sound="click">
+            <div class="control-row">
                 <span class="control-label">MASTER VOLUME</span>
-                <span class="volume-value text-glow" id="volume-val-display">85%</span>
+                <div class="volume-slider-container">
+                    <input type="range" min="0" max="100" value="85" class="volume-slider" id="volume-slider-input">
+                    <span class="volume-value text-glow" id="volume-val-display">85%</span>
+                </div>
             </div>
 
             <!-- Interface SFX Control -->

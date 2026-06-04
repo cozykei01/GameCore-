@@ -13,6 +13,11 @@ function initAudio() {
 function playSfx(type) {
     if (!sfxEnabled) return;
     
+    // Read dynamic master volume multiplier from localStorage
+    const savedVolume = parseInt(localStorage.getItem('gss_volume') || '85');
+    if (savedVolume === 0) return;
+    const volumeMultiplier = savedVolume / 100;
+    
     try {
         initAudio();
         
@@ -32,7 +37,7 @@ function playSfx(type) {
             osc.type = 'sine';
             osc.frequency.setValueAtTime(1500, now);
             osc.frequency.exponentialRampToValueAtTime(2000, now + 0.04);
-            gainNode.gain.setValueAtTime(0.015, now);
+            gainNode.gain.setValueAtTime(0.015 * volumeMultiplier, now);
             gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
             osc.start(now);
             osc.stop(now + 0.04);
@@ -40,7 +45,7 @@ function playSfx(type) {
             osc.type = 'square';
             osc.frequency.setValueAtTime(700, now);
             osc.frequency.setValueAtTime(950, now + 0.05);
-            gainNode.gain.setValueAtTime(0.04, now);
+            gainNode.gain.setValueAtTime(0.04 * volumeMultiplier, now);
             gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
             osc.start(now);
             osc.stop(now + 0.08);
@@ -49,7 +54,7 @@ function playSfx(type) {
             osc.frequency.setValueAtTime(330, now);
             osc.frequency.exponentialRampToValueAtTime(660, now + 0.12);
             osc.frequency.exponentialRampToValueAtTime(1320, now + 0.25);
-            gainNode.gain.setValueAtTime(0.1, now);
+            gainNode.gain.setValueAtTime(0.1 * volumeMultiplier, now);
             gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
             osc.start(now);
             osc.stop(now + 0.28);
@@ -202,18 +207,35 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Volume level controls (Master Volume)
-    const volumeBtn = document.querySelector('.js-control-volume');
-    if (volumeBtn) {
-        let volumeVal = 85;
-        const volDisplay = document.getElementById('volume-val-display');
+    // Volume level controls (Master Volume range slider)
+    const volumeSlider = document.getElementById('volume-slider-input');
+    const volDisplay = document.getElementById('volume-val-display');
+    if (volumeSlider && volDisplay) {
+        // Read volume from localStorage or default to 85
+        let volumeVal = localStorage.getItem('gss_volume') || '85';
+        volumeSlider.value = volumeVal;
+        volDisplay.textContent = `${volumeVal}%`;
         
-        volumeBtn.addEventListener('click', () => {
-            volumeVal = volumeVal >= 100 ? 0 : volumeVal + 5;
-            volDisplay.textContent = `${volumeVal}%`;
+        // Function to update the glowing visual track representation
+        const updateSliderFill = (val) => {
+            volumeSlider.style.background = `linear-gradient(to right, var(--neon-cyan) 0%, var(--neon-cyan) ${val}%, var(--neon-cyan-mute) ${val}%, var(--neon-cyan-mute) 100%)`;
+        };
+        
+        // Initial visual track fill
+        updateSliderFill(volumeVal);
+        
+        volumeSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            volDisplay.textContent = `${val}%`;
+            updateSliderFill(val);
+            localStorage.setItem('gss_volume', val);
             
+            logTerminal(`AUDIO MAIN OUTPUT SET TO [${val}%]`);
+        });
+        
+        // Play SFX on mouse release to confirm setting
+        volumeSlider.addEventListener('change', () => {
             playSfx('click');
-            logTerminal(`AUDIO MAIN OUTPUT SET TO [${volumeVal}%]`);
         });
     }
 

@@ -118,21 +118,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Volume level controls (Master Volume)
-    const volumeBtn = document.querySelector('.js-control-volume');
-    if (volumeBtn) {
-        let volumeVal = 85;
-        const volDisplay = document.getElementById('volume-val-display');
+    // Volume level controls (Master Volume range slider)
+    const volumeSlider = document.getElementById('volume-slider-input');
+    const volDisplay = document.getElementById('volume-val-display');
+    if (volumeSlider && volDisplay) {
+        // Read volume from localStorage or default to 85
+        let volumeVal = localStorage.getItem('gss_volume') || '85';
+        volumeSlider.value = volumeVal;
+        volDisplay.textContent = `${volumeVal}%`;
         
-        volumeBtn.addEventListener('click', () => {
-            volumeVal = volumeVal >= 100 ? 0 : volumeVal + 5;
-            volDisplay.textContent = `${volumeVal}%`;
+        // Function to update the glowing visual track representation
+        const updateSliderFill = (val) => {
+            volumeSlider.style.background = `linear-gradient(to right, var(--neon-cyan) 0%, var(--neon-cyan) ${val}%, var(--neon-cyan-mute) ${val}%, var(--neon-cyan-mute) 100%)`;
+        };
+        
+        // Initial visual track fill
+        updateSliderFill(volumeVal);
+        
+        volumeSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            volDisplay.textContent = `${val}%`;
+            updateSliderFill(val);
+            localStorage.setItem('gss_volume', val);
             
+            if (typeof window.logTerminal === 'function') {
+                window.logTerminal(`AUDIO MAIN OUTPUT SET TO [${val}%]`);
+            }
+        });
+        
+        // Play SFX on mouse release to confirm setting
+        volumeSlider.addEventListener('change', () => {
             if (typeof window.playSfx === 'function') {
                 window.playSfx('click');
-            }
-            if (typeof window.logTerminal === 'function') {
-                window.logTerminal(`AUDIO MAIN OUTPUT SET TO [${volumeVal}%]`);
             }
         });
     }

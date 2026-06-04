@@ -14,6 +14,11 @@ function playSfx(type) {
     window.playSfx = playSfx;
     if (!window.sfxEnabled || type === 'hover') return;
     
+    // Read dynamic master volume multiplier from localStorage
+    const savedVolume = parseInt(localStorage.getItem('gss_volume') || '85');
+    if (savedVolume === 0) return;
+    const volumeMultiplier = savedVolume / 100;
+    
     try {
         initAudio();
         
@@ -33,7 +38,7 @@ function playSfx(type) {
             osc.type = 'sine';
             osc.frequency.setValueAtTime(1500, now);
             osc.frequency.exponentialRampToValueAtTime(2000, now + 0.04);
-            gainNode.gain.setValueAtTime(0.015, now);
+            gainNode.gain.setValueAtTime(0.015 * volumeMultiplier, now);
             gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
             osc.start(now);
             osc.stop(now + 0.04);
@@ -41,7 +46,7 @@ function playSfx(type) {
             osc.type = 'square';
             osc.frequency.setValueAtTime(700, now);
             osc.frequency.setValueAtTime(950, now + 0.05);
-            gainNode.gain.setValueAtTime(0.04, now);
+            gainNode.gain.setValueAtTime(0.04 * volumeMultiplier, now);
             gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
             osc.start(now);
             osc.stop(now + 0.08);
@@ -50,7 +55,7 @@ function playSfx(type) {
             osc.frequency.setValueAtTime(330, now);
             osc.frequency.exponentialRampToValueAtTime(660, now + 0.12);
             osc.frequency.exponentialRampToValueAtTime(1320, now + 0.25);
-            gainNode.gain.setValueAtTime(0.1, now);
+            gainNode.gain.setValueAtTime(0.1 * volumeMultiplier, now);
             gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
             osc.start(now);
             osc.stop(now + 0.28);
@@ -115,71 +120,54 @@ document.addEventListener('DOMContentLoaded', () => {
                     e.preventDefault();
                     e.stopPropagation(); // Prevent card navigation
                     
-                    const modal = document.getElementById('wishlist-confirm-modal');
-                    if (!modal) return;
+                    // Toggle active state immediately
+                    btn.classList.toggle('active');
+                    const isActive = btn.classList.contains('active');
                     
-                    const descEl = document.getElementById('wishlist-confirm-desc');
-                    const subtextEl = document.getElementById('wishlist-confirm-subtext');
-                    const acceptBtn = document.getElementById('wishlist-confirm-accept');
-                    const cancelBtn = document.getElementById('wishlist-confirm-cancel');
-                    
-                    const isAlreadyActive = btn.classList.contains('active');
-                    
-                    // Customize modal texts
-                    if (isAlreadyActive) {
-                        if (descEl) descEl.textContent = 'REMOVE FROM WISHLIST?';
-                        if (subtextEl) subtextEl.textContent = `Do you want to remove "${title}" from your local database records?`;
-                        if (acceptBtn) acceptBtn.textContent = 'UNLINK RECORD';
-                    } else {
-                        if (descEl) descEl.textContent = 'ADD TO WISHLIST?';
-                        if (subtextEl) subtextEl.textContent = `Do you want to add "${title}" to your local database records?`;
-                        if (acceptBtn) acceptBtn.textContent = 'CONFIRM LINK';
-                    }
-                    
-                    // Play click SFX when opening modal
-                    playSfx('click');
-                    
-                    // Show modal
-                    modal.style.display = 'flex';
-                    
-                    const onAccept = () => {
-                        modal.style.display = 'none';
-                        cleanup();
-                        
-                        btn.classList.toggle('active');
-                        const isActive = btn.classList.contains('active');
-                        
-                        // Update localStorage wishlist array
-                        let currentWishlist = JSON.parse(localStorage.getItem('gss_wishlist') || '[]');
-                        if (isActive) {
-                            if (!currentWishlist.includes(title)) {
-                                currentWishlist.push(title);
-                            }
-                        } else {
-                            currentWishlist = currentWishlist.filter(item => item !== title);
+                    // Update localStorage wishlist array
+                    let currentWishlist = JSON.parse(localStorage.getItem('gss_wishlist') || '[]');
+                    if (isActive) {
+                        if (!currentWishlist.includes(title)) {
+                            currentWishlist.push(title);
                         }
-                        localStorage.setItem('gss_wishlist', JSON.stringify(currentWishlist));
+                    } else {
+                        currentWishlist = currentWishlist.filter(item => item !== title);
+                    }
+                    localStorage.setItem('gss_wishlist', JSON.stringify(currentWishlist));
+                    
+                    // Play confirm/click SFX
+                    playSfx(isActive ? 'confirm' : 'click');
+                    
+                    // Log to terminal HUD
+                    logTerminal(`WISHLIST: ${isActive ? 'LINKED' : 'UNLINKED'} TITLE [${title}]`);
+                    
+                    // Show confirmation modal as alert overlay
+                    const modal = document.getElementById('wishlist-confirm-modal');
+                    if (modal) {
+                        const descEl = document.getElementById('wishlist-confirm-desc');
+                        const subtextEl = document.getElementById('wishlist-confirm-subtext');
+                        const acceptBtn = document.getElementById('wishlist-confirm-accept');
                         
-                        // Play confirm/click SFX
-                        playSfx(isActive ? 'confirm' : 'click');
+                        if (isActive) {
+                            if (descEl) descEl.textContent = 'ADDED TO WISHLIST';
+                            if (subtextEl) subtextEl.textContent = `"${title}" has been successfully linked to your database records.`;
+                        } else {
+                            if (descEl) descEl.textContent = 'REMOVED FROM WISHLIST';
+                            if (subtextEl) subtextEl.textContent = `"${title}" has been successfully unlinked from your database records.`;
+                        }
                         
-                        // Log to terminal HUD
-                        logTerminal(`WISHLIST: ${isActive ? 'LINKED' : 'UNLINKED'} TITLE [${title}]`);
-                    };
-                    
-                    const onCancel = () => {
-                        modal.style.display = 'none';
-                        cleanup();
-                        playSfx('click');
-                    };
-                    
-                    const cleanup = () => {
-                        acceptBtn.removeEventListener('click', onAccept);
-                        cancelBtn.removeEventListener('click', onCancel);
-                    };
-                    
-                    acceptBtn.addEventListener('click', onAccept);
-                    cancelBtn.addEventListener('click', onCancel);
+                        if (acceptBtn) acceptBtn.textContent = 'OK // RETURN';
+                        
+                        modal.style.display = 'flex';
+                        
+                        const onDismiss = () => {
+                            modal.style.display = 'none';
+                            acceptBtn.removeEventListener('click', onDismiss);
+                            playSfx('click');
+                        };
+                        
+                        acceptBtn.addEventListener('click', onDismiss);
+                    }
                 });
                 
                 // Add audio hover triggers
