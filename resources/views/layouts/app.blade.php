@@ -31,7 +31,7 @@
     
     <div class="hud-main-wrapper">
         <!-- Navbar Layout Component -->
-        @if(!Request::is('auth'))
+        @if(!Request::is('auth') && !Request::is('admin*'))
             @include('layouts.navbar')
         @endif
         
@@ -42,7 +42,7 @@
     </div>
 
     <!-- Global Cart Drawer Component -->
-    @if(!Request::is('auth'))
+    @if(!Request::is('auth') && !Request::is('admin*'))
         @include('layouts.cart_drawer')
         @include('layouts.notification_drawer')
     @endif
