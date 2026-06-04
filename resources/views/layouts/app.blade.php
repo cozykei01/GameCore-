@@ -13,9 +13,15 @@
     <!-- Scripts & Styles -->
     <link rel="stylesheet" href="{{ asset('css/layouts/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/layouts/navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/cart_drawer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/cart_badge.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/layouts/notification_drawer.css') }}">
     
     <script src="{{ asset('js/layouts/app.js') }}" defer></script>
     <script src="{{ asset('js/layouts/navbar.js') }}" defer></script>
+    <script src="{{ asset('js/layouts/cart_drawer.js') }}" defer></script>
+    <script src="{{ asset('js/layouts/cart_badge.js') }}" defer></script>
+    <script src="{{ asset('js/layouts/notification_drawer.js') }}" defer></script>
     @stack('styles')
 </head>
 <body class="crt-screen">
@@ -34,6 +40,12 @@
             @yield('content')
         </main>
     </div>
+
+    <!-- Global Cart Drawer Component -->
+    @if(!Request::is('auth'))
+        @include('layouts.cart_drawer')
+        @include('layouts.notification_drawer')
+    @endif
 
     <!-- Background Cyber Grid Effect -->
     <div class="cyber-grid"></div>

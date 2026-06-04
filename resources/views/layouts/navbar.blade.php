@@ -30,13 +30,19 @@
                     <span class="link-text">CATEGORIES</span>
                 </a>
             </li>
+            <li class="tab-item {{ Request::is('support') ? 'active' : '' }}">
+                <a href="{{ url('/support') }}" class="tab-link" data-sound="hover">
+                    <span class="tab-bullet {{ Request::is('support') ? 'filled' : '' }}"></span>
+                    <span class="link-text">SUPPORT</span>
+                </a>
+            </li>
         </ul>
     </nav>
 
     <!-- Right Section: User & Realtime Clock -->
     <div class="navbar-right">
         <!-- Cart Block -->
-        <div class="cart-block hud-panel clickable" id="cart-trigger" data-sound="click">
+        <div class="cart-block hud-panel clickable" id="cart-trigger" data-sound="click" style="position: relative;">
             <div class="tech-corner top-left"></div>
             <div class="tech-corner bottom-right"></div>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--neon-cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="cart-icon-nav">
@@ -44,6 +50,18 @@
                 <circle cx="20" cy="21" r="1"></circle>
                 <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
             </svg>
+            <span class="cart-badge-counter" id="cart-badge-counter">0</span>
+        </div>
+
+        <!-- Notification Block -->
+        <div class="noti-block hud-panel clickable" id="noti-trigger" data-sound="click" style="position: relative;">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner bottom-right"></div>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--neon-cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="noti-icon-nav">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="noti-badge-counter" id="noti-badge-counter">0</span>
         </div>
 
         <!-- Search Block -->

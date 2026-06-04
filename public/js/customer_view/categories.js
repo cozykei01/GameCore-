@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Filtering Logic
     // -------------------------------------------------------------
     const searchInput = document.getElementById('categories-search');
+    const selectFormat = document.getElementById('filter-format');
     const selectGenre = document.getElementById('filter-genre');
     const selectDevice = document.getElementById('filter-device');
     const selectOs = document.getElementById('filter-os');
@@ -59,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const runFiltering = () => {
         const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        const formatVal = selectFormat ? selectFormat.value.toLowerCase() : '';
         const genreVal = selectGenre ? selectGenre.value.toLowerCase() : '';
         const deviceVal = selectDevice ? selectDevice.value.toLowerCase() : '';
         const osVal = selectOs ? selectOs.value.toLowerCase() : '';
@@ -73,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const title = card.querySelector('.card-title').textContent.toLowerCase();
             const desc = card.querySelector('.card-desc').textContent.toLowerCase();
             
+            const cardFormat = card.dataset.format || '';
             const cardGenre = card.dataset.genre || '';
             const cardDevice = card.dataset.device || '';
             const cardOs = card.dataset.os || '';
@@ -85,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Matching criteria
             const matchSearch = title.includes(query) || desc.includes(query);
+            const matchFormat = !formatVal || cardFormat.toLowerCase().split(',').map(s => s.trim()).includes(formatVal);
             const matchGenre = !genreVal || cardGenre.toLowerCase() === genreVal;
             const matchDevice = !deviceVal || cardDevice.toLowerCase().split(',').map(s => s.trim()).includes(deviceVal);
             const matchOs = !osVal || cardOs.toLowerCase().split(',').map(s => s.trim()).includes(osVal);
@@ -103,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 matchPrice = priceNum >= 40;
             }
 
-            if (matchSearch && matchGenre && matchDevice && matchOs && matchGameType && matchYear && matchStatus && matchPrice) {
+            if (matchSearch && matchGenre && matchDevice && matchOs && matchGameType && matchYear && matchStatus && matchPrice && matchFormat) {
                 card.style.display = 'flex';
                 void card.offsetWidth;
                 card.style.opacity = '1';
@@ -134,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
             playConfirmSfx();
             // Clear inputs
             if (searchInput) searchInput.value = '';
+            if (selectFormat) selectFormat.value = '';
             if (selectGenre) selectGenre.value = '';
             if (selectDevice) selectDevice.value = '';
             if (selectOs) selectOs.value = '';

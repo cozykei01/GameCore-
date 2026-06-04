@@ -149,9 +149,10 @@
     background-color: rgba(0, 128, 106, 0.04);
 }
 
-/* Search & Cart Block HUD Buttons */
+/* Search, Cart & Noti Block HUD Buttons */
 .search-block,
-.cart-block {
+.cart-block,
+.noti-block {
     width: 42px;
     justify-content: center;
     padding: 0 !important;
@@ -159,18 +160,21 @@
 }
 
 .search-block:hover,
-.cart-block:hover {
+.cart-block:hover,
+.noti-block:hover {
     border-color: var(--neon-cyan-dim);
     box-shadow: var(--border-glow), inset 0 0 10px rgba(0, 255, 213, 0.08);
 }
 
 .search-icon,
-.cart-icon-nav {
+.cart-icon-nav,
+.noti-icon-nav {
     transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .search-block:hover .search-icon,
-.cart-block:hover .cart-icon-nav {
+.cart-block:hover .cart-icon-nav,
+.noti-block:hover .noti-icon-nav {
     transform: scale(1.1);
     filter: drop-shadow(0 0 4px var(--neon-cyan));
 }

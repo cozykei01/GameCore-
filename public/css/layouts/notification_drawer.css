@@ -1,0 +1,337 @@
+/*
+ * GAMECORE HUD Notification Drawer Stylesheet
+ * Global Layout Overlay Component
+ */
+
+.noti-drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(2, 11, 10, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+body.noti-open .noti-drawer-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.noti-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 440px;
+    max-width: 100%;
+    height: 100vh;
+    background-color: rgba(3, 18, 16, 0.98);
+    border-left: 2px solid var(--border-color);
+    box-shadow: -10px 0 25px rgba(0, 128, 106, 0.25);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    padding: 30px 25px;
+}
+
+body.noti-open .noti-drawer {
+    transform: translateX(0);
+}
+
+.noti-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.noti-drawer-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+}
+
+.noti-close-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--neon-cyan);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+    outline: none;
+}
+
+.noti-close-btn:hover {
+    border-color: var(--neon-cyan);
+    background-color: rgba(0, 255, 213, 0.05);
+    box-shadow: 0 0 10px rgba(0, 255, 213, 0.2);
+}
+
+.noti-close-btn:active {
+    transform: scale(0.95);
+}
+
+/* Items Area */
+.noti-items-container {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+    margin-bottom: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-cyan-dim) rgba(0, 20, 20, 0.4);
+}
+
+.noti-items-container::-webkit-scrollbar {
+    width: 5px;
+}
+
+.noti-items-container::-webkit-scrollbar-track {
+    background: rgba(0, 20, 20, 0.4);
+}
+
+.noti-items-container::-webkit-scrollbar-thumb {
+    background-color: var(--neon-cyan-dim);
+    border-radius: 3px;
+}
+
+/* Empty State */
+.noti-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    gap: 15px;
+    color: var(--text-dim);
+}
+
+.empty-noti-icon {
+    filter: drop-shadow(0 0 8px rgba(0, 255, 213, 0.1));
+}
+
+.empty-text {
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* Notification Item Layout */
+.noti-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background-color: rgba(0, 45, 48, 0.04);
+    border: 1px solid var(--border-color);
+    margin-bottom: 15px;
+    position: relative;
+    animation: noti-slide-in 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition: all 0.2s ease;
+}
+
+.noti-item.unread {
+    background-color: rgba(0, 255, 213, 0.03);
+    border-color: rgba(0, 255, 213, 0.25);
+}
+
+@keyframes noti-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Types */
+.noti-item.type-info {
+    border-left: 3px solid var(--neon-cyan);
+}
+
+.noti-item.type-success {
+    border-left: 3px solid var(--neon-green);
+}
+
+.noti-item.type-warning {
+    border-left: 3px solid var(--neon-red);
+}
+
+.noti-item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.noti-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.noti-item-title {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--text-color);
+    letter-spacing: 1px;
+}
+
+.noti-item-message {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.35;
+    letter-spacing: 0.5px;
+    word-break: break-word;
+}
+
+.noti-item-time {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    opacity: 0.6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Unread Status Dot */
+.noti-unread-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--neon-red);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--neon-red);
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.noti-item-remove {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    opacity: 0.5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.15s ease;
+    outline: none;
+    align-self: flex-start;
+}
+
+.noti-item-remove:hover {
+    color: var(--neon-red);
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--neon-red));
+}
+
+/* Summary Panel */
+.noti-summary-block {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Actions Button */
+.noti-clear-btn {
+    width: 100%;
+    height: 48px;
+    background-color: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.noti-clear-btn::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 255, 213, 0.08),
+        rgba(0, 255, 213, 0.08) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+    pointer-events: none;
+}
+
+.noti-clear-btn:hover:not(:disabled) {
+    background-color: var(--neon-cyan);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px rgba(0, 255, 213, 0.4);
+}
+
+.noti-clear-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.noti-clear-btn:disabled {
+    border-color: var(--border-color);
+    color: var(--text-dim);
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.noti-clear-btn:disabled::before {
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(100, 100, 100, 0.08),
+        rgba(100, 100, 100, 0.08) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+}
+
+/* Badge CSS definitions */
+.noti-badge-counter {
+    display: none;
+    background-color: var(--neon-red) !important;
+    color: #ffffff !important;
+    font-size: 0.68rem !important;
+    font-weight: bold !important;
+    border-radius: 50% !important;
+    width: 18px !important;
+    height: 18px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: absolute !important;
+    top: -8px !important;
+    right: -8px !important;
+    box-shadow: 0 0 8px var(--neon-red) !important;
+    font-family: 'Share Tech Mono', monospace !important;
+    z-index: 15 !important;
+}
+
+/* Responsive adjustment for Mobile */
+@media (max-width: 480px) {
+    .noti-drawer {
+        width: 100%;
+        padding: 20px;
+    }
+}

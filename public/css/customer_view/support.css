@@ -1,0 +1,471 @@
+/*
+ * GAMECORE HUD Support Page Stylesheet
+ * Page-Specific Component Styles
+ */
+
+.support-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    width: 100%;
+}
+
+.support-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.support-header {
+    margin-bottom: 5px;
+}
+
+.support-title {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+}
+
+.support-subtitle {
+    font-size: 1.1rem;
+    color: var(--neon-teal);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* Diagnostic Panel */
+.diagnostics-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    background-color: rgba(0, 40, 45, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+.diag-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 10px;
+}
+
+.diag-title {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+.diag-status-overall {
+    font-size: 0.85rem;
+    color: var(--neon-green);
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(0, 255, 100, 0.4);
+}
+
+.diag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.diag-card {
+    background-color: rgba(0, 15, 15, 0.6);
+    border: 1px solid var(--border-color);
+    padding: 12px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.diag-card-label {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+.diag-card-value {
+    font-size: 1rem;
+    color: var(--neon-cyan);
+    font-weight: bold;
+}
+
+.diag-card-value.green {
+    color: var(--neon-green);
+    text-shadow: 0 0 5px rgba(0, 255, 100, 0.3);
+}
+
+/* FAQ Accordion */
+.faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.faq-item {
+    border: 1px solid var(--border-color);
+    background-color: rgba(0, 15, 15, 0.4);
+    transition: all 0.25s ease;
+}
+
+.faq-item:hover {
+    border-color: var(--neon-cyan-dim);
+    box-shadow: 0 0 10px rgba(0, 255, 213, 0.1);
+}
+
+.faq-trigger {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    outline: none;
+    color: var(--neon-cyan);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+.faq-icon {
+    font-size: 1.1rem;
+    transition: transform 0.2s ease;
+    color: var(--neon-teal);
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+.faq-item.active {
+    background-color: rgba(0, 30, 35, 0.2);
+    border-color: var(--neon-cyan-dim);
+}
+
+.faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+    padding: 0 20px;
+}
+
+.faq-item.active .faq-content {
+    max-height: 150px;
+    padding-bottom: 20px;
+}
+
+.faq-text {
+    font-size: 0.88rem;
+    color: var(--text-color);
+    opacity: 0.85;
+    line-height: 1.5;
+}
+
+/* Support Communication Input Form */
+.support-form-panel {
+    padding: 25px;
+    background-color: rgba(0, 95, 102, 0.02);
+    border: 1px solid var(--border-color);
+}
+
+.support-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.support-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.support-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.support-form .form-group.full-width {
+    grid-column: span 2;
+}
+
+.support-input, .support-textarea, .support-select {
+    background-color: rgba(0, 15, 15, 0.9);
+    border: 1px solid var(--border-color);
+    color: var(--neon-cyan);
+    padding: 10px 15px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    outline: none;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.support-input:hover, .support-input:focus,
+.support-textarea:hover, .support-textarea:focus,
+.support-select:hover, .support-select:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 255, 213, 0.2);
+}
+
+.support-textarea {
+    resize: none;
+    height: 120px;
+}
+
+.support-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+.select-arrow-support {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--neon-cyan-dim);
+    pointer-events: none;
+}
+
+.support-btn {
+    width: 100%;
+    height: 48px;
+    background-color: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+    margin-top: 10px;
+    outline: none;
+}
+
+.support-btn::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 255, 213, 0.08),
+        rgba(0, 255, 213, 0.08) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+    pointer-events: none;
+}
+
+.support-btn:hover {
+    background-color: var(--neon-cyan);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px rgba(0, 255, 213, 0.4);
+}
+
+.support-btn:active {
+    transform: scale(0.98);
+}
+
+/* Responsive grid stacking */
+@media (max-width: 900px) {
+    .support-grid {
+        grid-template-columns: 1fr;
+    }
+    .support-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .support-form .form-group.full-width {
+        grid-column: span 1;
+    }
+}
+
+/* ==========================================================================
+   STEAM SUPPORT GUEST BOX LAYOUT
+   ========================================================================== */
+.steam-support-title {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--text-color);
+    letter-spacing: 1px;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.steam-support-subtitle {
+    font-size: 1.4rem;
+    color: #2ca5e0;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    font-family: 'Share Tech Mono', monospace;
+    text-shadow: 0 0 10px rgba(44, 165, 224, 0.2);
+}
+
+.steam-signin-box {
+    background-color: rgba(21, 36, 60, 0.4);
+    border: 1px solid var(--border-color);
+    padding: 30px 40px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.steam-signin-desc {
+    font-size: 0.95rem;
+    color: #c6d4df;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+}
+
+.steam-signin-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.steam-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 25px;
+    height: 40px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    outline: none;
+}
+
+.steam-btn.primary {
+    background-color: #54a5dc;
+    color: #ffffff;
+    border: 1px solid #54a5dc;
+}
+
+.steam-btn.primary:hover {
+    background-color: #6fb5e7;
+    border-color: #6fb5e7;
+    box-shadow: 0 0 15px rgba(84, 165, 220, 0.5);
+}
+
+.steam-btn.secondary {
+    background-color: #2c3d52;
+    color: #c6d4df;
+    border: 1px solid #3c5069;
+}
+
+.steam-btn.secondary:hover {
+    background-color: #384e68;
+    border-color: #547192;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(44, 61, 82, 0.4);
+}
+
+.steam-btn:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   SUPPORT PAGE GRID LAYOUT
+   ========================================================================== */
+.support-layout-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 30px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 900px) {
+    .support-layout-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* ==========================================================================
+   CYBER COMBOBOX (SEARCHABLE DROPDOWN)
+   ========================================================================== */
+.combobox-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.combobox-input {
+    padding-right: 35px !important;
+}
+
+.combobox-toggle {
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+.cyber-combobox-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(0, 255, 213, 0.1);
+    z-index: 1000;
+    max-height: 228px; /* 38px height * 6 items = 228px */
+    overflow-y: auto;
+    display: none;
+}
+
+/* Custom scrollbar for combobox */
+.cyber-combobox-dropdown::-webkit-scrollbar {
+    width: 6px;
+}
+.cyber-combobox-dropdown::-webkit-scrollbar-track {
+    background: rgba(0, 15, 15, 0.9);
+}
+.cyber-combobox-dropdown::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+}
+.cyber-combobox-dropdown::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
+}
+
+.combobox-option {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    font-family: 'Share Tech Mono', monospace;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border-bottom: 1px solid rgba(0, 128, 106, 0.1);
+    background-color: var(--bg-panel);
+}
+
+.combobox-option:last-child {
+    border-bottom: none;
+}
+
+.combobox-option:hover {
+    background-color: rgba(0, 255, 213, 0.08);
+    color: var(--neon-cyan);
+    padding-left: 20px;
+}

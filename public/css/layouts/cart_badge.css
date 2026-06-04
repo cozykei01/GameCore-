@@ -1,0 +1,21 @@
+/*
+ * GAMECORE HUD Cart Notification Badge Stylesheet
+ */
+.cart-badge-counter {
+    display: none;
+    background-color: var(--neon-red) !important;
+    color: #ffffff !important;
+    font-size: 0.68rem !important;
+    font-weight: bold !important;
+    border-radius: 50% !important;
+    width: 18px !important;
+    height: 18px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: absolute !important;
+    top: -8px !important;
+    right: -8px !important;
+    box-shadow: 0 0 8px var(--neon-red) !important;
+    font-family: 'Share Tech Mono', monospace !important;
+    z-index: 15 !important;
+}

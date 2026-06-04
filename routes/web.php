@@ -21,3 +21,7 @@ Route::get('/auth', function () {
 Route::get('/account', function () {
     return view('customer_view.account');
 });
+
+Route::get('/support', function () {
+    return view('customer_view.support');
+});
