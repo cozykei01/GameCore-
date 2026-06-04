@@ -19,9 +19,7 @@
                 <span class="brand-subtitle">SCHOOL_PROJECT</span>
             </div>
         </div>
-        <div class="version-row">
-            <span class="version-tag text-dim">SYS_VER: 1.0.4</span>
-        </div>
+
     </div>
 
     <div class="tech-line-double"></div>
@@ -37,24 +35,7 @@
                         <span class="link-text">DASHBOARD</span>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link js-admin-nav-link" data-sound="hover">
-                        <span class="bullet-square"></span>
-                        <span class="link-text">INVENTORY</span>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link js-admin-nav-link" data-sound="hover">
-                        <span class="bullet-square"></span>
-                        <span class="link-text">OPERATIVES</span>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="#" class="menu-link js-admin-nav-link" data-sound="hover">
-                        <span class="bullet-square"></span>
-                        <span class="link-text">SYSTEM</span>
-                    </a>
-                </li>
+
             </ul>
         </nav>
     </div>
