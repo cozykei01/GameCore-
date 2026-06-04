@@ -31,11 +31,11 @@
             <form id="support-ticket-form" class="cyber-form">
                 <div class="form-row-2col" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; margin-bottom: 25px;">
                     <div class="form-group" style="display: flex; flex-direction: column; gap: 8px;">
-                        <label class="cyber-label" style="font-size: 0.75rem; color: var(--neon-cyan); opacity: 0.7; letter-spacing: 1.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace;">OPERATIVE ID / EMAIL</label>
+                        <label class="cyber-label" style="font-size: 0.75rem; color: var(--neon-cyan); opacity: 0.7; letter-spacing: 1.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace;">EMAIL ADDRESS</label>
                         <input type="text" id="operative-id" class="support-input" value="SUPPORTER_01" readonly required>
                     </div>
                     <div class="form-group" style="display: flex; flex-direction: column; gap: 8px;">
-                        <label class="cyber-label" style="font-size: 0.75rem; color: var(--neon-cyan); opacity: 0.7; letter-spacing: 1.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace;">SIGNAL TYPE</label>
+                        <label class="cyber-label" style="font-size: 0.75rem; color: var(--neon-cyan); opacity: 0.7; letter-spacing: 1.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace;">SUPPORT CATEGORY</label>
                         <div class="combobox-wrapper">
                             <input type="text" id="signal-type" class="support-input combobox-input" value="Technical Issue" placeholder="Select or type..." autocomplete="off" required>
                             <span class="select-arrow-support combobox-toggle"></span>
@@ -66,7 +66,7 @@
                 </div>
                 
                 <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 25px;">
-                    <label class="cyber-label" style="font-size: 0.75rem; color: var(--neon-cyan); opacity: 0.7; letter-spacing: 1.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace;">ENCRYPTED MESSAGE LOG</label>
+                    <label class="cyber-label" style="font-size: 0.75rem; color: var(--neon-cyan); opacity: 0.7; letter-spacing: 1.5px; font-weight: bold; font-family: 'Share Tech Mono', monospace;">MESSAGE LOG / DETAILS</label>
                     <textarea id="message-log" class="support-textarea" placeholder="Describe your situation clearly..." required style="height: 180px;"></textarea>
                 </div>
                 
@@ -76,7 +76,7 @@
                             <line x1="22" y1="2" x2="11" y2="13"></line>
                             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                         </svg>
-                        TRANSMIT DATA
+                        SEND MESSAGE
                     </button>
                 </div>
             </form>

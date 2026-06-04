@@ -18,6 +18,31 @@
     padding: 30px;
     background-color: var(--bg-panel);
     border: 1px solid var(--border-color);
+    transition: max-width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.auth-container.register-mode {
+    max-width: 760px;
+}
+
+/* Authentication Grid Layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+}
+
+.form-grid-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Auth Header / Tabs Switcher */
@@ -135,6 +160,43 @@
 .password-toggle-btn:hover {
     color: var(--neon-cyan);
     filter: drop-shadow(0 0 4px var(--neon-cyan));
+}
+
+/* Custom Select Dropdown Styles */
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper select.form-input {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.select-wrapper select option {
+    background-color: var(--bg-dark);
+    color: var(--neon-cyan);
+}
+
+.select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--neon-cyan-dim);
+    pointer-events: none;
+    transition: border-color 0.2s ease;
+}
+
+.select-wrapper select:hover ~ .select-arrow,
+.select-wrapper select:focus ~ .select-arrow {
+    border-top-color: var(--neon-cyan);
 }
 
 .form-input::placeholder {

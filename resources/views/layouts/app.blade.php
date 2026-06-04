@@ -110,6 +110,39 @@
     </div>
     @endif
 
+    <!-- Wishlist Confirmation Modal Dialog -->
+    @if(!Request::is('auth'))
+    <div id="wishlist-confirm-modal" class="warning-modal-overlay" style="display: none; background-color: rgba(2, 11, 10, 0.95); position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; justify-content: center; align-items: center; z-index: 9999;">
+        <div class="warning-modal-box hud-panel" style="max-width: 450px; width: 90%; padding: 30px; background: var(--bg-dark); position: relative;">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner top-right"></div>
+            <div class="tech-corner bottom-left"></div>
+            <div class="tech-corner bottom-right"></div>
+            
+            <div class="warning-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--neon-cyan)" stroke-width="2.5" style="filter: drop-shadow(0 0 4px var(--neon-cyan));">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span class="warning-title text-glow" style="color: var(--neon-cyan) !important; font-size: 1.2rem; font-weight: bold; letter-spacing: 1.5px; font-family: 'Share Tech Mono', monospace; text-transform: uppercase;">WISHLIST PROTOCOL</span>
+            </div>
+            
+            <div class="warning-body" style="margin-bottom: 25px;">
+                <p class="warning-desc" id="wishlist-confirm-desc" style="font-size: 1.1rem; color: var(--text-color); font-weight: bold; margin-bottom: 10px; font-family: 'Share Tech Mono', monospace; text-transform: uppercase;">ADD TO WISHLIST?</p>
+                <p class="warning-subtext" id="wishlist-confirm-subtext" style="font-size: 0.9rem; color: var(--text-dim); line-height: 1.5; font-family: 'Share Tech Mono', monospace;">Do you want to add this title to your local database records?</p>
+            </div>
+            
+            <div class="warning-footer" style="display: flex; gap: 15px;">
+                <button class="warning-btn clickable" id="wishlist-confirm-accept" style="background-color: var(--neon-cyan); border-color: var(--neon-cyan); color: var(--bg-dark); flex: 1; box-shadow: 0 0 10px rgba(0, 255, 213, 0.3); font-family: 'Share Tech Mono', monospace; font-weight: bold; padding: 10px; cursor: pointer; border: 1px solid var(--neon-cyan); outline: none;">
+                    CONFIRM LINK
+                </button>
+                <button class="warning-btn clickable" id="wishlist-confirm-cancel" style="background-color: transparent; border-color: var(--border-color); color: var(--text-dim); flex: 1; font-family: 'Share Tech Mono', monospace; font-weight: bold; padding: 10px; cursor: pointer; border: 1px solid var(--border-color); outline: none;">
+                    ABORT
+                </button>
+            </div>
+        </div>
+    </div>
+    @endif
+
     @stack('scripts')
 </body>
 </html>

@@ -117,6 +117,54 @@
     color: rgba(0, 255, 213, 0.7);
 }
 
+/* Custom Select Dropdown Styles */
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper select.hud-input {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.select-wrapper select option {
+    background-color: var(--bg-dark);
+    color: var(--neon-cyan);
+}
+
+.select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--neon-cyan-dim);
+    pointer-events: none;
+    transition: border-color 0.2s ease;
+}
+
+.select-wrapper select:hover ~ .select-arrow,
+.select-wrapper select:focus ~ .select-arrow {
+    border-top-color: var(--neon-cyan);
+}
+
+.select-wrapper select:disabled {
+    cursor: default;
+    border-color: rgba(0, 128, 106, 0.4);
+    color: rgba(0, 255, 213, 0.7);
+    opacity: 1;
+}
+
+.select-wrapper select:disabled ~ .select-arrow {
+    border-top-color: rgba(0, 128, 106, 0.4);
+}
+
 @media (max-width: 768px) {
     .secure-identification-grid {
         grid-template-columns: 1fr;

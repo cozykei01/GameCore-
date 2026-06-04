@@ -71,39 +71,76 @@
             <!-- Register Form -->
             <form id="form-register" class="auth-form" onsubmit="return false;">
                 @csrf
-                <div class="form-group">
-                    <label class="form-label" for="register-username">PLAYER NAME // USERNAME</label>
-                    <input type="text" id="register-username" class="form-input" placeholder="ENTER PLAYER NAME..." required autocomplete="nickname">
-                </div>
+                <div class="form-grid">
+                    <!-- Left Column: Core Credentials -->
+                    <div class="form-grid-col">
+                        <div class="form-group">
+                            <label class="form-label" for="register-username">PLAYER NAME / USERNAME</label>
+                            <input type="text" id="register-username" class="form-input" placeholder="ENTER PLAYER NAME..." required autocomplete="nickname">
+                        </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="register-email">EMAIL</label>
-                    <input type="email" id="register-email" class="form-input" placeholder="ENTER SECURE EMAIL..." required autocomplete="email">
-                </div>
+                        <div class="form-group">
+                            <label class="form-label" for="register-email">EMAIL ADDRESS</label>
+                            <input type="email" id="register-email" class="form-input" placeholder="ENTER SECURE EMAIL..." required autocomplete="email">
+                        </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="register-password">PASSWORD</label>
-                    <div class="password-wrapper">
-                        <input type="password" id="register-password" class="form-input" placeholder="CREATE PASSWORD..." required autocomplete="new-password">
-                        <button type="button" class="password-toggle-btn" aria-label="Toggle Password Visibility">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                        </button>
+                        <div class="form-group">
+                            <label class="form-label" for="register-password">PASSWORD</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="register-password" class="form-input" placeholder="CREATE PASSWORD..." required autocomplete="new-password">
+                                <button type="button" class="password-toggle-btn" aria-label="Toggle Password Visibility">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="register-confirm">CONFIRM PASSWORD</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="register-confirm" class="form-input" placeholder="RE-ENTER PASSWORD..." required autocomplete="new-password">
+                                <button type="button" class="password-toggle-btn" aria-label="Toggle Password Visibility">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="register-confirm">CONFIRM PASSWORD</label>
-                    <div class="password-wrapper">
-                        <input type="password" id="register-confirm" class="form-input" placeholder="RE-ENTER PASSWORD..." required autocomplete="new-password">
-                        <button type="button" class="password-toggle-btn" aria-label="Toggle Password Visibility">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                        </button>
+                    <!-- Right Column: Profile Info -->
+                    <div class="form-grid-col">
+                        <div class="form-group">
+                            <label class="form-label" for="register-phone">PHONE NUMBER</label>
+                            <input type="tel" id="register-phone" class="form-input" placeholder="ENTER PHONE NUMBER..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="register-gender">GENDER</label>
+                            <div class="select-wrapper">
+                                <select id="register-gender" class="form-input" required>
+                                    <option value="" disabled selected style="background-color: var(--bg-dark); color: rgba(0, 255, 213, 0.25);">SELECT GENDER...</option>
+                                    <option value="MALE">MALE</option>
+                                    <option value="FEMALE">FEMALE</option>
+                                    <option value="NON-BINARY">NON-BINARY</option>
+                                    <option value="OTHER">OTHER</option>
+                                </select>
+                                <span class="select-arrow"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="register-dob">DATE OF BIRTH</label>
+                            <input type="date" id="register-dob" class="form-input" required style="color-scheme: dark; cursor: pointer;">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="register-address">ADDRESS</label>
+                            <input type="text" id="register-address" class="form-input" placeholder="ENTER SECTOR ADDRESS..." required>
+                        </div>
                     </div>
                 </div>
 

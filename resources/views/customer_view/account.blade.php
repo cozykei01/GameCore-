@@ -58,13 +58,23 @@
                     <!-- Left Sub-column -->
                     <div class="config-column" style="gap: 15px;">
                         <div class="form-group">
-                            <label class="form-label">PLAYER CALLSIGN</label>
+                            <label class="form-label">PLAYER NAME</label>
                             <input type="text" id="acc-username-input" class="hud-input" value="PLAYER" readonly>
                         </div>
                         
                         <div class="form-group">
-                            <label class="form-label">IDENTITY INDEX (EMAIL)</label>
+                            <label class="form-label">EMAIL ADDRESS</label>
                             <input type="email" id="acc-email-input" class="hud-input" value="N/A" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">PHONE NUMBER</label>
+                            <input type="tel" id="acc-phone-input" class="hud-input" value="N/A" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">DATE OF BIRTH</label>
+                            <input type="date" id="acc-dob-input" class="hud-input" value="" readonly style="color-scheme: dark; cursor: default;">
                         </div>
                     </div>
                     
@@ -87,6 +97,25 @@
                         <div class="form-group">
                             <label class="form-label">ACCOUNT STATUS</label>
                             <input type="text" id="acc-status-input" class="hud-input" value="ACTIVE" readonly style="color: var(--neon-green); text-shadow: 0 0 5px var(--neon-green-glow); font-weight: bold;">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">GENDER</label>
+                            <div class="select-wrapper">
+                                <select id="acc-gender-select" class="hud-input" disabled style="padding-right: 35px; appearance: none; -webkit-appearance: none; -moz-appearance: none;">
+                                    <option value="" disabled style="background-color: var(--bg-dark); color: rgba(0, 255, 213, 0.25);">SELECT GENDER...</option>
+                                    <option value="MALE">MALE</option>
+                                    <option value="FEMALE">FEMALE</option>
+                                    <option value="NON-BINARY">NON-BINARY</option>
+                                    <option value="OTHER">OTHER</option>
+                                </select>
+                                <span class="select-arrow"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">ADDRESS</label>
+                            <input type="text" id="acc-address-input" class="hud-input" value="N/A" readonly>
                         </div>
                     </div>
                 </div>

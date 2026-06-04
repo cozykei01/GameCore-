@@ -64,6 +64,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const targetId = tab.dataset.target;
             const targetForm = document.getElementById(targetId);
+            
+            const mainPanel = document.getElementById('auth-main-panel');
+            if (mainPanel) {
+                if (targetId === 'form-register') {
+                    mainPanel.classList.add('register-mode');
+                } else {
+                    mainPanel.classList.remove('register-mode');
+                }
+            }
+
             if (targetForm) {
                 targetForm.style.display = 'flex';
                 // Trigger reflow to animate opacity transition
@@ -132,6 +142,17 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('playerName', username);
 
             const email = document.getElementById('register-email').value;
+            const phone = document.getElementById('register-phone').value;
+            const gender = document.getElementById('register-gender').value;
+            const dob = document.getElementById('register-dob').value;
+            const address = document.getElementById('register-address').value;
+
+            localStorage.setItem('playerEmail', email);
+            localStorage.setItem('playerPhone', phone);
+            localStorage.setItem('playerGender', gender);
+            localStorage.setItem('playerDob', dob);
+            localStorage.setItem('playerAddress', address);
+
             logToHud(`COMPILING NEW LICENSE ENROLLMENT: [${username}] // CHANNELS: [${email.toUpperCase()}]`);
 
             // Disable submit button during mock loader

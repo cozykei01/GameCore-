@@ -25,3 +25,11 @@ Route::get('/account', function () {
 Route::get('/support', function () {
     return view('customer_view.support');
 });
+
+Route::get('/wishlist', function () {
+    return view('customer_view.wishlist');
+});
+
+Route::get('/library', function () {
+    return view('customer_view.library');
+});

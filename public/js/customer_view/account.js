@@ -39,9 +39,24 @@ document.addEventListener('DOMContentLoaded', () => {
         const pfpContainer = document.getElementById('pfp-svg-container');
         
         if (usernameEl) usernameEl.value = savedPlayerName;
-        if (emailEl) {
-            emailEl.value = `${savedPlayerName.toLowerCase()}@gamecore.net`;
-        }
+        
+        const savedPlayerEmail = localStorage.getItem('playerEmail') || `${savedPlayerName.toLowerCase()}@gamecore.net`;
+        const savedPlayerPhone = localStorage.getItem('playerPhone') || 'UNSPECIFIED';
+        const savedPlayerGender = localStorage.getItem('playerGender') || '';
+        const savedPlayerDob = localStorage.getItem('playerDob') || '';
+        const savedPlayerAddress = localStorage.getItem('playerAddress') || 'UNSPECIFIED SECTOR';
+
+        if (emailEl) emailEl.value = savedPlayerEmail;
+        
+        const phoneEl = document.getElementById('acc-phone-input');
+        const dobEl = document.getElementById('acc-dob-input');
+        const genderEl = document.getElementById('acc-gender-select');
+        const addressEl = document.getElementById('acc-address-input');
+
+        if (phoneEl) phoneEl.value = savedPlayerPhone;
+        if (dobEl) dobEl.value = savedPlayerDob;
+        if (genderEl) genderEl.value = savedPlayerGender;
+        if (addressEl) addressEl.value = savedPlayerAddress;
 
         // Load saved PFP avatar index
         if (pfpContainer && AVATAR_PRESETS[currentAvatarIndex]) {
@@ -114,6 +129,23 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                         usernameInput.removeAttribute('readonly');
                         emailInput.removeAttribute('readonly');
+                        
+                        const phoneInput = document.getElementById('acc-phone-input');
+                        const dobInput = document.getElementById('acc-dob-input');
+                        const genderSelect = document.getElementById('acc-gender-select');
+                        const addressInput = document.getElementById('acc-address-input');
+                        
+                        if (phoneInput) phoneInput.removeAttribute('readonly');
+                        if (dobInput) {
+                            dobInput.removeAttribute('readonly');
+                            dobInput.style.cursor = 'pointer';
+                        }
+                        if (genderSelect) {
+                            genderSelect.removeAttribute('disabled');
+                            genderSelect.style.cursor = 'pointer';
+                        }
+                        if (addressInput) addressInput.removeAttribute('readonly');
+                        
                         usernameInput.focus();
                         
                         // Toggle PFP edit state
@@ -139,6 +171,38 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (newName) {
                             localStorage.setItem('playerName', newName);
                         }
+                        
+                        const newEmail = emailInput.value.trim();
+                        if (newEmail) {
+                            localStorage.setItem('playerEmail', newEmail);
+                        }
+                        
+                        const phoneInput = document.getElementById('acc-phone-input');
+                        if (phoneInput) {
+                            localStorage.setItem('playerPhone', phoneInput.value.trim());
+                            phoneInput.setAttribute('readonly', 'true');
+                        }
+                        
+                        const dobInput = document.getElementById('acc-dob-input');
+                        if (dobInput) {
+                            localStorage.setItem('playerDob', dobInput.value);
+                            dobInput.setAttribute('readonly', 'true');
+                            dobInput.style.cursor = 'default';
+                        }
+                        
+                        const genderSelect = document.getElementById('acc-gender-select');
+                        if (genderSelect) {
+                            localStorage.setItem('playerGender', genderSelect.value);
+                            genderSelect.setAttribute('disabled', 'true');
+                            genderSelect.style.cursor = 'default';
+                        }
+                        
+                        const addressInput = document.getElementById('acc-address-input');
+                        if (addressInput) {
+                            localStorage.setItem('playerAddress', addressInput.value.trim());
+                            addressInput.setAttribute('readonly', 'true');
+                        }
+                        
                         localStorage.setItem('playerAvatarIndex', currentAvatarIndex);
 
                         if (typeof window.logTerminal === 'function') {

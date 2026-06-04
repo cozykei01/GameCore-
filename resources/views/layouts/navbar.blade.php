@@ -30,6 +30,12 @@
                     <span class="link-text">CATEGORIES</span>
                 </a>
             </li>
+            <li class="tab-item {{ Request::is('wishlist') ? 'active' : '' }}">
+                <a href="{{ url('/wishlist') }}" class="tab-link" data-sound="hover">
+                    <span class="tab-bullet {{ Request::is('wishlist') ? 'filled' : '' }}"></span>
+                    <span class="link-text">WISHLIST</span>
+                </a>
+            </li>
             <li class="tab-item {{ Request::is('support') ? 'active' : '' }}">
                 <a href="{{ url('/support') }}" class="tab-link" data-sound="hover">
                     <span class="tab-bullet {{ Request::is('support') ? 'filled' : '' }}"></span>
@@ -109,6 +115,12 @@
                         <a href="{{ url('/account') }}" class="dropdown-link" data-sound="hover">
                             <span class="tab-bullet {{ Request::is('account') ? 'filled' : '' }}"></span>
                             ACCOUNT
+                        </a>
+                    </li>
+                    <li class="dropdown-item {{ Request::is('library') ? 'active' : '' }}">
+                        <a href="{{ url('/library') }}" class="dropdown-link" data-sound="hover">
+                            <span class="tab-bullet {{ Request::is('library') ? 'filled' : '' }}"></span>
+                            MY LIBRARY
                         </a>
                     </li>
                     <li class="dropdown-item {{ Request::is('settings') ? 'active' : '' }}">

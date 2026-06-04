@@ -74,10 +74,6 @@
         </button>
     </div>
 
-    <!-- Console Logging Feedback HUD -->
-    <div class="terminal-log-overlay" id="terminal-logger">
-        <span class="log-line">> INITIALIZING SYSTEM CONTROL MODULE...</span>
-    </div>
 </div>
 @endsection
 
