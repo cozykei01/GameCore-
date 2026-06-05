@@ -12,6 +12,8 @@
         <span class="path-current text-glow" id="admin-path-current">
             @if(Request::is('admin/analytics'))
                 ANALYTICS
+            @elseif(Request::is('admin/banners'))
+                BANNERS
             @elseif(Request::is('admin/players'))
                 PLAYERS
             @elseif(Request::is('admin/staff') || Request::is('admin/staff/*'))

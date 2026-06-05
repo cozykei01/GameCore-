@@ -14,6 +14,10 @@ Route::get('/admin', function () {
     return view('admin_view.dashboard');
 });
 
+Route::get('/admin/banners', function () {
+    return view('admin_view.banners');
+});
+
 Route::get('/admin/analytics', function () {
     return view('admin_view.analytics');
 });

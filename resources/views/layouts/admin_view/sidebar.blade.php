@@ -34,6 +34,12 @@
                         <span class="link-text">DASHBOARD</span>
                     </a>
                 </li>
+                <li class="menu-item {{ Request::is('admin/banners') ? 'active' : '' }}">
+                    <a href="{{ url('/admin/banners') }}" class="menu-link js-admin-nav-link" data-sound="hover">
+                        <span class="bullet-square {{ Request::is('admin/banners') ? 'filled' : '' }}"></span>
+                        <span class="link-text">BANNERS</span>
+                    </a>
+                </li>
                 <li class="menu-item {{ Request::is('admin/analytics') ? 'active' : '' }}">
                     <a href="{{ url('/admin/analytics') }}" class="menu-link js-admin-nav-link" data-sound="hover">
                         <span class="bullet-square {{ Request::is('admin/analytics') ? 'filled' : '' }}"></span>
