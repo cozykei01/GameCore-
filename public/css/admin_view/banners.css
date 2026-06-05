@@ -147,6 +147,23 @@
     transition: all 0.25s ease;
 }
 
+/* Style for datetime-local calendar picker indicator */
+input[type="datetime-local"] {
+    position: relative;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) sepia(100%) saturate(10000%) hue-rotate(135deg);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    filter: invert(1) sepia(100%) saturate(10000%) hue-rotate(135deg) drop-shadow(0 0 4px var(--neon-cyan));
+}
+
 /* Action Hover Helpers */
 .edit-btn-hover:hover {
     border-color: var(--neon-cyan) !important;

@@ -33,6 +33,21 @@
     user-select: none;
 }
 
+input, select, textarea {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Webkit Date/Time Inputs Shadow DOM overrides to enable typing & selection */
+::-webkit-datetime-edit,
+::-webkit-datetime-edit-fields-wrapper,
+::-webkit-datetime-edit-field,
+::-webkit-datetime-edit-text,
+::-webkit-calendar-picker-indicator {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+}
+
 html, body {
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><circle cx='16' cy='16' r='10' stroke='rgb(0, 255, 213)' stroke-width='1.5' fill='none' stroke-dasharray='4 2' /><circle cx='16' cy='16' r='2' fill='rgb(0, 255, 213)' /><line x1='16' y1='2' x2='16' y2='6' stroke='rgb(0, 255, 213)' stroke-width='1.5' /><line x1='16' y1='26' x2='16' y2='30' stroke='rgb(0, 255, 213)' stroke-width='1.5' /><line x1='2' y1='16' x2='6' y2='16' stroke='rgb(0, 255, 213)' stroke-width='1.5' /><line x1='26' y1='16' x2='30' y2='16' stroke='rgb(0, 255, 213)' stroke-width='1.5' /></svg>") 16 16, auto;
 }

@@ -69,7 +69,7 @@
                 <!-- Expiration Date & Time -->
                 <div class="input-group">
                     <label for="banner-expires" class="filter-label">EXPIRATION DATE & TIME</label>
-                    <input type="datetime-local" id="banner-expires" required>
+                    <input type="datetime-local" id="banner-expires" required onclick="this.showPicker()">
                 </div>
                 
                 <!-- Buttons -->
