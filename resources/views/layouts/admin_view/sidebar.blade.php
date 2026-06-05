@@ -46,9 +46,9 @@
                         <span class="link-text">PLAYERS</span>
                     </a>
                 </li>
-                <li class="menu-item {{ Request::is('admin/staff') ? 'active' : '' }}">
+                <li class="menu-item {{ (Request::is('admin/staff') || Request::is('admin/staff/*')) ? 'active' : '' }}">
                     <a href="{{ url('/admin/staff') }}" class="menu-link js-admin-nav-link" data-sound="hover">
-                        <span class="bullet-square {{ Request::is('admin/staff') ? 'filled' : '' }}"></span>
+                        <span class="bullet-square {{ (Request::is('admin/staff') || Request::is('admin/staff/*')) ? 'filled' : '' }}"></span>
                         <span class="link-text">STAFF</span>
                     </a>
                 </li>

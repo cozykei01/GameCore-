@@ -86,8 +86,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!localStorage.getItem('gss_players_db')) {
         localStorage.setItem('gss_players_db', JSON.stringify(defaultPlayers));
     }
-
     let players = JSON.parse(localStorage.getItem('gss_players_db'));
+
+    // -------------------------------------------------------------
+    // Pagination Variables
+    // -------------------------------------------------------------
+    let currentPage = 1;
+    const recordsPerPage = 6;
 
     const playersListEl = document.getElementById('players-list');
     const searchInput = document.getElementById('player-search');
@@ -126,6 +131,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         countEl.textContent = filtered.length;
+
+        // Pagination calculations
+        const totalPages = Math.ceil(filtered.length / recordsPerPage) || 1;
+        if (currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+        const startIndex = (currentPage - 1) * recordsPerPage;
+        const endIndex = startIndex + recordsPerPage;
+        const pagePlayers = filtered.slice(startIndex, endIndex);
+
+        // Update pagination buttons status and labels
+        const prevBtn = document.getElementById('prev-page-btn');
+        const nextBtn = document.getElementById('next-page-btn');
+        const paginationInfo = document.getElementById('pagination-info');
+        const paginationRow = document.querySelector('.table-pagination-row');
+
+        if (paginationRow) {
+            if (filtered.length > recordsPerPage) {
+                paginationRow.style.display = 'flex';
+            } else {
+                paginationRow.style.display = 'none';
+            }
+        }
+
+        if (prevBtn && nextBtn && paginationInfo) {
+            prevBtn.disabled = (currentPage === 1);
+            nextBtn.disabled = (currentPage === totalPages);
+
+            const displayStart = filtered.length === 0 ? 0 : startIndex + 1;
+            const displayEnd = Math.min(endIndex, filtered.length);
+            paginationInfo.textContent = `${displayStart}-${displayEnd} OF ${filtered.length}`;
+        }
+
         playersListEl.innerHTML = '';
 
         if (filtered.length === 0) {
@@ -133,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        filtered.forEach(player => {
+        pagePlayers.forEach(player => {
             const tr = document.createElement('tr');
             
             // Status CSS class
@@ -264,9 +303,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Bind event listeners for filter controls
-    searchInput.addEventListener('input', renderPlayers);
-    statusFilter.addEventListener('change', renderPlayers);
+    searchInput.addEventListener('input', () => {
+        currentPage = 1;
+        renderPlayers();
+    });
+    statusFilter.addEventListener('change', () => {
+        currentPage = 1;
+        renderPlayers();
+    });
     closeModalBtn.addEventListener('click', closeEditModal);
+
+    // Bind pagination button events
+    const prevBtn = document.getElementById('prev-page-btn');
+    const nextBtn = document.getElementById('next-page-btn');
+    if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderPlayers();
+            }
+        });
+        nextBtn.addEventListener('click', () => {
+            const filteredCount = players.filter(player => {
+                const query = searchInput.value.toLowerCase().trim();
+                const selectedStatus = statusFilter.value;
+                const matchesSearch = player.name.toLowerCase().includes(query) || 
+                                      player.email.toLowerCase().includes(query) ||
+                                      (player.phone && player.phone.includes(query));
+                const matchesStatus = !selectedStatus || player.status === selectedStatus;
+                return matchesSearch && matchesStatus;
+            }).length;
+            const totalPages = Math.ceil(filteredCount / recordsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderPlayers();
+            }
+        });
+    }
 
     // Initial render
     renderPlayers();

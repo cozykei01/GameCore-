@@ -1,0 +1,176 @@
+/*
+ * GAMECORE Admin - Add New Staff Form Stylesheet
+ */
+
+.form-layout-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Avatar Preview Column */
+.avatar-metadata-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar-preview-box {
+    width: 150px;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px dashed var(--border-color);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.avatar-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* System Telemetry Box decoration */
+.hud-telemetry-box {
+    margin-top: 30px;
+    width: 100%;
+    border: 1px solid rgba(0, 255, 213, 0.15);
+    background: rgba(0, 255, 213, 0.02);
+    padding: 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+
+.telemetry-header {
+    font-weight: bold;
+    color: var(--neon-cyan);
+    border-bottom: 1px solid rgba(0, 255, 213, 0.15);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.telemetry-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.telemetry-row span:first-child {
+    font-weight: bold;
+}
+
+.status-active {
+    color: var(--neon-green);
+    text-shadow: 0 0 5px var(--neon-green-glow);
+}
+
+/* Fields Grid Column */
+.fields-grid-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.fields-grid-col .input-group.full-width {
+    grid-column: span 2;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cyber-input {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    color: var(--text-color);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.cyber-input::placeholder {
+    color: var(--text-dim);
+    opacity: 0.5;
+}
+
+.cyber-input.textarea-field {
+    resize: none;
+}
+
+.cyber-input.select-field {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* Form Action Footer */
+.form-actions-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    border-top: 1px dashed var(--border-color);
+    margin-top: 35px;
+    padding-top: 25px;
+}
+
+.form-actions-footer .export-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 12px 24px;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.cancel-btn {
+    border-color: var(--border-color);
+    color: var(--text-dim);
+}
+
+.cancel-btn:hover {
+    border-color: var(--neon-red) !important;
+    color: var(--neon-red) !important;
+    box-shadow: 0 0 10px var(--neon-red-glow) !important;
+}
+
+.submit-btn {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    background: rgba(57, 255, 20, 0.08) !important;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);
+}
+
+.submit-btn:hover {
+    border-color: var(--neon-green) !important;
+    color: #041614 !important;
+    background: var(--neon-green) !important;
+    box-shadow: 0 0 15px var(--neon-green-glow) !important;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .form-layout-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .fields-grid-col {
+        grid-template-columns: 1fr;
+    }
+    .fields-grid-col .input-group.full-width {
+        grid-column: span 1;
+    }
+}

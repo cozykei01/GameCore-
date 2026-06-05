@@ -69,6 +69,15 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- Table Pagination Controls -->
+        <div class="table-pagination-row" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border-color); font-family: 'Share Tech Mono', monospace; font-size: 0.85rem;">
+            <span class="text-dim">SHOWING <span id="pagination-info" class="text-glow" style="color: var(--neon-cyan);">1-6 OF 6</span> RECORDS</span>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" class="table-action-btn" id="prev-page-btn" data-sound="click">&lt;&lt; PREV</button>
+                <button type="button" class="table-action-btn" id="next-page-btn" data-sound="click">NEXT &gt;&gt;</button>
+            </div>
+        </div>
     </div>
 </div>
 

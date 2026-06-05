@@ -26,6 +26,10 @@ Route::get('/admin/staff', function () {
     return view('admin_view.staff');
 });
 
+Route::get('/admin/staff/create', function () {
+    return view('admin_view.create_staff');
+});
+
 Route::get('/categories', function () {
     return view('customer_view.categories');
 });

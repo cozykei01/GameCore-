@@ -13,9 +13,9 @@
             <div class="title-indicator"></div>
             <h2 class="dashboard-title text-glow">STAFF REGISTRY</h2>
         </div>
-        <button type="button" class="export-btn" id="add-staff-btn" style="border-color: var(--neon-green); color: var(--neon-green); background: rgba(57, 255, 20, 0.08); font-weight: bold; font-size: 0.85rem; padding: 10px 20px; box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);" data-sound="click">
+        <a href="{{ url('/admin/staff/create') }}" class="export-btn" id="add-staff-btn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; border-color: var(--neon-green); color: var(--neon-green); background: rgba(57, 255, 20, 0.08); font-weight: bold; font-size: 0.85rem; padding: 10px 20px; box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);" data-sound="click">
             + ADD NEW STAFF
-        </button>
+        </a>
     </div>
 
     <!-- Filter Bar -->
@@ -73,6 +73,15 @@
                     <!-- Loaded dynamically via js -->
                 </tbody>
             </table>
+        </div>
+
+        <!-- Table Pagination Controls -->
+        <div class="table-pagination-row" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border-color); font-family: 'Share Tech Mono', monospace; font-size: 0.85rem;">
+            <span class="text-dim">SHOWING <span id="pagination-info" class="text-glow" style="color: var(--neon-cyan);">1-4 OF 4</span> RECORDS</span>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" class="table-action-btn" id="prev-page-btn" data-sound="click">&lt;&lt; PREV</button>
+                <button type="button" class="table-action-btn" id="next-page-btn" data-sound="click">NEXT &gt;&gt;</button>
+            </div>
         </div>
     </div>
 </div>

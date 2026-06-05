@@ -14,7 +14,7 @@
                 ANALYTICS
             @elseif(Request::is('admin/players'))
                 PLAYERS
-            @elseif(Request::is('admin/staff'))
+            @elseif(Request::is('admin/staff') || Request::is('admin/staff/*'))
                 STAFF
             @else
                 DASHBOARD

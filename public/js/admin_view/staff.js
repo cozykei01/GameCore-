@@ -60,8 +60,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!localStorage.getItem('gss_staff_db')) {
         localStorage.setItem('gss_staff_db', JSON.stringify(defaultStaff));
     }
-
     let staffList = JSON.parse(localStorage.getItem('gss_staff_db'));
+
+    // -------------------------------------------------------------
+    // Pagination Variables
+    // -------------------------------------------------------------
+    let currentPage = 1;
+    const recordsPerPage = 6;
 
     const staffListEl = document.getElementById('staff-list');
     const searchInput = document.getElementById('staff-search');
@@ -72,7 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalForm = document.getElementById('staff-form');
     const modalTitle = document.getElementById('modal-title');
     const closeModalBtn = document.getElementById('close-modal-btn');
-    const addStaffBtn = document.getElementById('add-staff-btn');
 
     // Form Inputs
     const editIdInput = document.getElementById('edit-staff-id');
@@ -102,6 +106,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         countEl.textContent = filtered.length;
+
+        // Pagination calculations
+        const totalPages = Math.ceil(filtered.length / recordsPerPage) || 1;
+        if (currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+        const startIndex = (currentPage - 1) * recordsPerPage;
+        const endIndex = startIndex + recordsPerPage;
+        const pageStaff = filtered.slice(startIndex, endIndex);
+
+        // Update pagination buttons status and labels
+        const prevBtn = document.getElementById('prev-page-btn');
+        const nextBtn = document.getElementById('next-page-btn');
+        const paginationInfo = document.getElementById('pagination-info');
+        const paginationRow = document.querySelector('.table-pagination-row');
+
+        if (paginationRow) {
+            if (filtered.length > recordsPerPage) {
+                paginationRow.style.display = 'flex';
+            } else {
+                paginationRow.style.display = 'none';
+            }
+        }
+
+        if (prevBtn && nextBtn && paginationInfo) {
+            prevBtn.disabled = (currentPage === 1);
+            nextBtn.disabled = (currentPage === totalPages);
+
+            const displayStart = filtered.length === 0 ? 0 : startIndex + 1;
+            const displayEnd = Math.min(endIndex, filtered.length);
+            paginationInfo.textContent = `${displayStart}-${displayEnd} OF ${filtered.length}`;
+        }
+
         staffListEl.innerHTML = '';
 
         if (filtered.length === 0) {
@@ -109,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        filtered.forEach(member => {
+        pageStaff.forEach(member => {
             const tr = document.createElement('tr');
             
             // Status CSS class
@@ -161,28 +199,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // -------------------------------------------------------------
-    // Edit & Create Operations
+    // Edit Operations
     // -------------------------------------------------------------
-    function openCreateModal() {
-        modalTitle.textContent = "ADD NEW STAFF RECORD";
-        editIdInput.value = ""; // Empty denotes new record
-        editImageInput.value = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80&q=80";
-        editAvatarImg.src = editImageInput.value;
-        editNameInput.value = "";
-        editEmailInput.value = "";
-        editPhoneInput.value = "";
-        editDobInput.value = "";
-        editGenderSelect.value = "Male";
-        editStatusSelect.value = "ACTIVE";
-        editAddressText.value = "";
-
-        modal.style.display = 'flex';
-        
-        if (typeof window.logTerminal === 'function') {
-            window.logTerminal("INITIALIZING NEW STAFF ENTRY MODULE...");
-        }
-    }
-
     function openEditModal(member) {
         modalTitle.textContent = "EDIT STAFF RECORD";
         editIdInput.value = member.id;
@@ -203,10 +221,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function closeModal() {
+    // Bind event listeners
+    searchInput.addEventListener('input', () => {
+        currentPage = 1;
+        renderStaff();
+    });
+    statusFilter.addEventListener('change', () => {
+        currentPage = 1;
+        renderStaff();
+    });
+    closeModalBtn.addEventListener('click', () => {
         if (typeof window.playSfx === 'function') window.playSfx('click');
         modal.style.display = 'none';
-    }
+    });
 
     // Sync input avatar URL with image preview on change
     editImageInput.addEventListener('input', () => {
@@ -217,52 +244,24 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         
         const idVal = editIdInput.value;
-        
-        if (idVal === "") {
-            // CREATE OPERATION
-            const nextId = staffList.length > 0 ? Math.max(...staffList.map(s => s.id)) + 1 : 2001;
-            const newMember = {
-                id: nextId,
-                role_id: 1,
-                name: editNameInput.value.toUpperCase(),
-                email: editEmailInput.value,
-                phone: editPhoneInput.value,
-                dob: editDobInput.value,
-                gender: editGenderSelect.value,
-                address: editAddressText.value,
-                image: editImageInput.value,
-                status: editStatusSelect.value,
-                created_at: new Date().toISOString().split('T')[0]
-            };
+        const id = parseInt(idVal);
+        const staffIndex = staffList.findIndex(s => s.id === id);
 
-            staffList.push(newMember);
+        if (staffIndex !== -1) {
+            staffList[staffIndex].image = editImageInput.value;
+            staffList[staffIndex].name = editNameInput.value.toUpperCase();
+            staffList[staffIndex].email = editEmailInput.value;
+            staffList[staffIndex].phone = editPhoneInput.value;
+            staffList[staffIndex].dob = editDobInput.value;
+            staffList[staffIndex].gender = editGenderSelect.value;
+            staffList[staffIndex].status = editStatusSelect.value;
+            staffList[staffIndex].address = editAddressText.value;
+
             localStorage.setItem('gss_staff_db', JSON.stringify(staffList));
-
+            
             if (typeof window.playSfx === 'function') window.playSfx('confirm');
             if (typeof window.logTerminal === 'function') {
-                window.logTerminal(`DATABASE INSERT SUCCESS: STAFF RECORD ID ${nextId} COMMITTED.`);
-            }
-        } else {
-            // UPDATE OPERATION
-            const id = parseInt(idVal);
-            const staffIndex = staffList.findIndex(s => s.id === id);
-
-            if (staffIndex !== -1) {
-                staffList[staffIndex].image = editImageInput.value;
-                staffList[staffIndex].name = editNameInput.value.toUpperCase();
-                staffList[staffIndex].email = editEmailInput.value;
-                staffList[staffIndex].phone = editPhoneInput.value;
-                staffList[staffIndex].dob = editDobInput.value;
-                staffList[staffIndex].gender = editGenderSelect.value;
-                staffList[staffIndex].status = editStatusSelect.value;
-                staffList[staffIndex].address = editAddressText.value;
-
-                localStorage.setItem('gss_staff_db', JSON.stringify(staffList));
-                
-                if (typeof window.playSfx === 'function') window.playSfx('confirm');
-                if (typeof window.logTerminal === 'function') {
-                    window.logTerminal(`DATABASE COMMIT SUCCESS: STAFF RECORD ID ${id} UPDATED.`);
-                }
+                window.logTerminal(`DATABASE COMMIT SUCCESS: STAFF RECORD ID ${id} UPDATED.`);
             }
         }
 
@@ -289,14 +288,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Bind event listeners
-    searchInput.addEventListener('input', renderStaff);
-    statusFilter.addEventListener('change', renderStaff);
-    addStaffBtn.addEventListener('click', () => {
-        if (typeof window.playSfx === 'function') window.playSfx('click');
-        openCreateModal();
-    });
-    closeModalBtn.addEventListener('click', closeModal);
+    // Bind pagination button events
+    const prevBtn = document.getElementById('prev-page-btn');
+    const nextBtn = document.getElementById('next-page-btn');
+    if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderStaff();
+            }
+        });
+        nextBtn.addEventListener('click', () => {
+            const filteredCount = staffList.filter(member => {
+                const query = searchInput.value.toLowerCase().trim();
+                const selectedStatus = statusFilter.value;
+                const matchesSearch = member.name.toLowerCase().includes(query) || 
+                                      member.email.toLowerCase().includes(query) ||
+                                      (member.phone && member.phone.includes(query));
+                const matchesStatus = !selectedStatus || member.status === selectedStatus;
+                return matchesSearch && matchesStatus;
+            }).length;
+            const totalPages = Math.ceil(filteredCount / recordsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderStaff();
+            }
+        });
+    }
 
     // Initial render
     renderStaff();

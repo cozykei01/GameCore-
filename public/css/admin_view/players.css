@@ -117,3 +117,10 @@ textarea:focus, input:focus, select:focus {
 .transactions-table th:nth-child(9), .transactions-table td:nth-child(9) { min-width: 120px; } /* Status */
 .transactions-table th:nth-child(10), .transactions-table td:nth-child(10) { min-width: 140px; } /* Actions */
 
+.table-action-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: var(--border-color) !important;
+    color: var(--text-dim) !important;
+    box-shadow: none !important;
+}
