@@ -68,20 +68,55 @@
     letter-spacing: 1px;
 }
 
-/* Custom coloring for warnings/alerts in metrics */
+/* Custom coloring for warnings/alerts in metrics (Red) */
 .metric-card.alert {
-    border-color: rgba(255, 170, 0, 0.4);
-    box-shadow: inset 0 0 10px rgba(255, 170, 0, 0.05);
+    border-color: rgba(255, 0, 85, 0.35);
+    box-shadow: inset 0 0 10px rgba(255, 0, 85, 0.03);
+}
+
+.metric-card.alert .metric-title {
+    color: rgba(255, 0, 85, 0.8) !important;
 }
 
 .metric-card.alert .metric-value {
-    color: #ffaa00;
-    text-shadow: 0 0 8px rgba(255, 170, 0, 0.4);
+    color: var(--neon-red);
+    text-shadow: 0 0 8px var(--neon-red-glow);
 }
 
 .metric-card.alert .metric-subtext {
-    color: rgba(255, 170, 0, 0.85);
+    color: rgba(255, 0, 85, 0.85);
 }
+
+/* Green Theme Metric Card */
+.metric-card.green {
+    border-color: rgba(57, 255, 20, 0.3);
+    box-shadow: inset 0 0 10px rgba(57, 255, 20, 0.03);
+}
+
+.metric-card.green .metric-value {
+    color: var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-green-glow);
+}
+
+.metric-card.green .metric-subtext {
+    color: rgba(57, 255, 20, 0.75);
+}
+
+/* Pink/Purple Theme Metric Card */
+.metric-card.pink {
+    border-color: rgba(255, 0, 170, 0.3);
+    box-shadow: inset 0 0 10px rgba(255, 0, 170, 0.03);
+}
+
+.metric-card.pink .metric-value {
+    color: #ff00aa;
+    text-shadow: 0 0 8px rgba(255, 0, 170, 0.4);
+}
+
+.metric-card.pink .metric-subtext {
+    color: rgba(255, 0, 170, 0.75);
+}
+
 
 /* Bottom Split Section */
 .details-section {

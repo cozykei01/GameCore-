@@ -7,9 +7,9 @@
 @endpush
 
 @section('content')
-<div class="dashboard-container">
+<div class="dashboard-container" style="gap: 15px; padding-top: 0;">
     <!-- Header Title -->
-    <div class="dashboard-title-row" style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <div class="dashboard-title-row" style="display: flex; align-items: center; gap: 15px; margin-bottom: 0;">
         <div class="title-indicator"></div>
         <h2 class="dashboard-title text-glow">NEW OPERATIVE REGISTRATION</h2>
     </div>
@@ -34,16 +34,18 @@
                     </div>
                     
                     <div style="margin-top: 15px; width: 100%;">
-                        <label class="filter-label">AVATAR IMAGE URL</label>
-                        <input type="text" id="staff-image" class="cyber-input" value="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80&q=80" required>
-                    </div>
-
-                    <!-- Decors / HUD telemetry logs -->
-                    <div class="hud-telemetry-box">
-                        <div class="telemetry-header">SYS_TELEMETRY</div>
-                        <div class="telemetry-row"><span>NODE_CONN:</span><span class="status-active">ONLINE</span></div>
-                        <div class="telemetry-row"><span>CLEARANCE:</span><span>L4_OPERATOR</span></div>
-                        <div class="telemetry-row"><span>SECURE_CH:</span><span>AES_256_GCM</span></div>
+                        <label class="filter-label">AVATAR IMAGE</label>
+                        <input type="file" id="staff-image-file" accept="image/*" style="display: none;">
+                        <button type="button" class="export-btn" id="upload-staff-trigger" onclick="document.getElementById('staff-image-file').click();" style="margin-top: 5px; width: 100%; border-color: var(--neon-cyan); color: var(--neon-cyan); font-size: 0.8rem; background: rgba(0, 255, 213, 0.05); font-weight: bold; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;" data-sound="click">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            SELECT IMAGE FILE
+                        </button>
+                        <span id="staff-image-filename" style="display: block; margin-top: 5px; font-size: 0.75rem; color: var(--text-dim); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">NO FILE CHOSEN</span>
+                        <input type="hidden" id="staff-image" value="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80&q=80">
                     </div>
                 </div>
 
@@ -102,10 +104,10 @@
             <!-- Form Action Footer -->
             <div class="form-actions-footer">
                 <a href="{{ url('/admin/staff') }}" class="export-btn cancel-btn" data-sound="click">
-                    &lt;&lt; ABORT // RETURN
+                    &lt;&lt; RETURN
                 </a>
                 <button type="submit" class="export-btn submit-btn" data-sound="confirm">
-                    PROCEED // INJECT RECORD &gt;&gt;
+                    ADD RECORD &gt;&gt;
                 </button>
             </div>
         </form>

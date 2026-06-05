@@ -81,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Form Inputs
     const editIdInput = document.getElementById('edit-staff-id');
     const editImageInput = document.getElementById('edit-staff-image');
+    const editImageFileInput = document.getElementById('edit-staff-image-file');
     const editAvatarImg = document.getElementById('edit-staff-avatar');
     const editNameInput = document.getElementById('edit-staff-name');
     const editEmailInput = document.getElementById('edit-staff-email');
@@ -214,6 +215,10 @@ document.addEventListener('DOMContentLoaded', () => {
         editStatusSelect.value = member.status;
         editAddressText.value = member.address || '';
         
+        const filenameSpan = document.getElementById('edit-staff-image-filename');
+        if (filenameSpan) filenameSpan.textContent = "CURRENT IMAGE RETAINED";
+        editImageFileInput.value = "";
+        
         modal.style.display = 'flex';
         
         if (typeof window.logTerminal === 'function') {
@@ -235,9 +240,21 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.style.display = 'none';
     });
 
-    // Sync input avatar URL with image preview on change
-    editImageInput.addEventListener('input', () => {
-        editAvatarImg.src = editImageInput.value || 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=80&h=80&q=80';
+    // Handle File Upload & Base64 Conversion
+    editImageFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const filenameSpan = document.getElementById('edit-staff-image-filename');
+            if (filenameSpan) filenameSpan.textContent = file.name.toUpperCase();
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                editAvatarImg.src = evt.target.result;
+                editImageInput.value = evt.target.result; // Set base64 string
+                if (typeof window.playSfx === 'function') window.playSfx('click');
+            };
+            reader.readAsDataURL(file);
+        }
     });
 
     modalForm.addEventListener('submit', (e) => {

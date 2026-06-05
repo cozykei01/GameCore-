@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // DOM Elements
     const form = document.getElementById('create-staff-form');
     const imageInput = document.getElementById('staff-image');
+    const imageFileInput = document.getElementById('staff-image-file');
     const avatarPreview = document.getElementById('staff-avatar-preview');
     const nameInput = document.getElementById('staff-name');
     const emailInput = document.getElementById('staff-email');
@@ -75,9 +76,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusSelect = document.getElementById('staff-status');
     const addressText = document.getElementById('staff-address');
 
-    // Sync input avatar URL with image preview on input change
-    imageInput.addEventListener('input', () => {
-        avatarPreview.src = imageInput.value || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80';
+    // Handle File Upload & Base64 Conversion
+    imageFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const filenameSpan = document.getElementById('staff-image-filename');
+            if (filenameSpan) filenameSpan.textContent = file.name.toUpperCase();
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                avatarPreview.src = evt.target.result;
+                imageInput.value = evt.target.result; // Set base64 string
+                if (typeof window.playSfx === 'function') window.playSfx('click');
+                if (typeof window.logTerminal === 'function') {
+                    window.logTerminal("AVATAR UPLOAD SUCCESS: LOCAL IMAGE PROTOCOL INJECTED.");
+                }
+            };
+            reader.readAsDataURL(file);
+        }
     });
 
     // Sound Hover for Form Inputs & Buttons

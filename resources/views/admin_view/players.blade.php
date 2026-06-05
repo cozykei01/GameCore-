@@ -100,8 +100,18 @@
                     <img id="edit-player-avatar" src="" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
                 <div style="flex: 1;">
-                    <label class="filter-label" style="display: block; margin-bottom: 5px;">AVATAR IMAGE URL</label>
-                    <input type="text" id="edit-player-image" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--border-color); padding: 8px; color: var(--text-color); font-family: 'Share Tech Mono', monospace;" required>
+                    <label class="filter-label" style="display: block; margin-bottom: 5px;">AVATAR IMAGE</label>
+                    <input type="file" id="edit-player-image-file" accept="image/*" style="display: none;">
+                    <button type="button" class="export-btn" id="upload-edit-player-trigger" onclick="document.getElementById('edit-player-image-file').click();" style="width: 100%; border-color: var(--neon-cyan); color: var(--neon-cyan); font-size: 0.8rem; background: rgba(0, 255, 213, 0.05); font-weight: bold; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;" data-sound="click">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        SELECT IMAGE FILE
+                    </button>
+                    <span id="edit-player-image-filename" style="display: block; margin-top: 5px; font-size: 0.75rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">CURRENT IMAGE RETAINED</span>
+                    <input type="hidden" id="edit-player-image">
                 </div>
             </div>
 

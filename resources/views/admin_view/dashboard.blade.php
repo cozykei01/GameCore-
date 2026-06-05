@@ -14,40 +14,40 @@
 
     <!-- 4 Metrics Grid -->
     <div class="metrics-grid">
-        <!-- Card 1 -->
-        <div class="metric-card hud-panel">
+        <!-- Card 1 (Daily Sales) -->
+        <div class="metric-card hud-panel green">
             <div class="tech-corner top-left"></div>
             <div class="tech-corner bottom-right"></div>
             <span class="metric-title">DAILY SALES</span>
-            <h3 class="metric-value text-glow">84,302</h3>
-            <span class="metric-subtext">LIFETIME UNITS SOLD</span>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="metric-card hud-panel">
-            <div class="tech-corner top-left"></div>
-            <div class="tech-corner bottom-right"></div>
-            <span class="metric-title">DAILY REVENUE</span>
-            <h3 class="metric-value text-glow-green" style="color: var(--neon-green); text-shadow: 0 0 8px var(--neon-green-glow);">$4,289.00</h3>
+            <h3 class="metric-value">$4,289.00</h3>
             <span class="metric-subtext">+12.4% FROM YESTERDAY</span>
         </div>
 
-        <!-- Card 3 -->
+        <!-- Card 2 (Total Orders) -->
         <div class="metric-card hud-panel">
             <div class="tech-corner top-left"></div>
             <div class="tech-corner bottom-right"></div>
-            <span class="metric-title">ACTIVE USERS</span>
-            <h3 class="metric-value text-glow" style="color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan-dim);">1,402</h3>
-            <span class="metric-subtext">SERVER LOAD STABLE</span>
+            <span class="metric-title">TOTAL ORDERS</span>
+            <h3 class="metric-value text-glow">12,450</h3>
+            <span class="metric-subtext">LIFETIME ORDERS PROCESSED</span>
         </div>
 
-        <!-- Card 4 -->
+        <!-- Card 3 (New Accounts) -->
+        <div class="metric-card hud-panel pink">
+            <div class="tech-corner top-left"></div>
+            <div class="tech-corner bottom-right"></div>
+            <span class="metric-title">NEW ACCOUNTS</span>
+            <h3 class="metric-value">142</h3>
+            <span class="metric-subtext">REGISTERED TODAY</span>
+        </div>
+
+        <!-- Card 4 (Low Stock Alerts) -->
         <div class="metric-card hud-panel alert">
             <div class="tech-corner top-left"></div>
             <div class="tech-corner bottom-right"></div>
-            <span class="metric-title">SUPPORT REQUESTS</span>
-            <h3 class="metric-value">12 PENDING</h3>
-            <span class="metric-subtext">ACTION REQUIRED</span>
+            <span class="metric-title">LOW STOCK ALERTS</span>
+            <h3 class="metric-value">5 ITEMS</h3>
+            <span class="metric-subtext">DIGITAL KEYS CRITICAL</span>
         </div>
     </div>
 

@@ -37,12 +37,5 @@
             </div>
         </div>
 
-        <div class="vertical-divider"></div>
-
-        <!-- System State Badge -->
-        <div class="system-status-badge">
-            <span class="status-dot"></span>
-            <span class="status-badge-text">ACTIVE</span>
-        </div>
     </div>
 </header>

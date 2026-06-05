@@ -106,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Form Inputs
     const editIdInput = document.getElementById('edit-player-id');
     const editImageInput = document.getElementById('edit-player-image');
+    const editImageFileInput = document.getElementById('edit-player-image-file');
     const editAvatarImg = document.getElementById('edit-player-avatar');
     const editNameInput = document.getElementById('edit-player-name');
     const editEmailInput = document.getElementById('edit-player-email');
@@ -238,6 +239,10 @@ document.addEventListener('DOMContentLoaded', () => {
         editStatusSelect.value = player.status;
         editAddressText.value = player.address || '';
         
+        const filenameSpan = document.getElementById('edit-player-image-filename');
+        if (filenameSpan) filenameSpan.textContent = "CURRENT IMAGE RETAINED";
+        editImageFileInput.value = "";
+        
         modal.style.display = 'flex';
         
         if (typeof window.logTerminal === 'function') {
@@ -250,9 +255,21 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.style.display = 'none';
     }
 
-    // Sync input avatar URL with image preview on change
-    editImageInput.addEventListener('input', () => {
-        editAvatarImg.src = editImageInput.value || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80&q=80';
+    // Handle File Upload & Base64 Conversion
+    editImageFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const filenameSpan = document.getElementById('edit-player-image-filename');
+            if (filenameSpan) filenameSpan.textContent = file.name.toUpperCase();
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                editAvatarImg.src = evt.target.result;
+                editImageInput.value = evt.target.result; // Set base64 string
+                if (typeof window.playSfx === 'function') window.playSfx('click');
+            };
+            reader.readAsDataURL(file);
+        }
     });
 
     modalForm.addEventListener('submit', (e) => {

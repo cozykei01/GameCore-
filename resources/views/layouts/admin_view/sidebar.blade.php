@@ -57,12 +57,4 @@
         </nav>
     </div>
 
-    <!-- Sidebar Footer -->
-    <div class="sidebar-footer">
-        <span class="conn-label text-dim">CONNECTION</span>
-        <div class="conn-status">
-            <span class="status-text text-glow-green">STABLE</span>
-            <span class="status-dot-green"></span>
-        </div>
-    </div>
 </aside>
